@@ -45,13 +45,13 @@ User help is in `help.html`.
 The `Dockerfile` builds the site with Node and serves `dist/` with nginx on port 8080. It runs on a read-only root filesystem with a tmpfs on `/tmp`:
 
 ```sh
-docker build -t videowall .
-docker run --rm --read-only --tmpfs /tmp -p 8080:8080 videowall
+docker build -t skylounge_videowall .
+docker run --rm --read-only --tmpfs /tmp -p 8080:8080 skylounge_videowall
 ```
 
 ## Release process
 
-`.github/workflows/build.yml` tests, builds for amd64 and arm64, and pushes to `$DOCKER_REGISTRY/videowall`. It needs the `DOCKER_REGISTRY`, `DOCKER_USERNAME` and `DOCKER_PASSWORD` repository secrets.
+`.github/workflows/build.yml` tests, builds for amd64 and arm64, and pushes to `$DOCKER_REGISTRY/skylounge_videowall`. It needs the `DOCKER_REGISTRY`, `DOCKER_USERNAME` and `DOCKER_PASSWORD` repository secrets.
 
 | Event | Tags |
 |---|---|

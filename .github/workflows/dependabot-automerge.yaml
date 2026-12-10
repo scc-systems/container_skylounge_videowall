@@ -48,8 +48,8 @@ jobs:
     # builds and the new nginx serves it.
     - name: Build and smoke-test image
       run: |
-        docker build -t videowall:check .
-        docker run -d --name check -p 8080:8080 videowall:check
+        docker build -t skylounge_videowall:check .
+        docker run -d --name check -p 8080:8080 skylounge_videowall:check
         for i in $(seq 1 10); do
           curl -fsS http://localhost:8080/ > /dev/null && exit 0
           sleep 1

@@ -12,7 +12,7 @@ on:
 
 env:
   REGISTRY: ${{ secrets.DOCKER_REGISTRY }}
-  IMAGE_NAME: videowall
+  IMAGE_NAME: skylounge_videowall
   # Dependabot PR runs don't get repository secrets, so they build without
   # pushing. dependabot-automerge.yaml tests those PRs.
   PUSH: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
