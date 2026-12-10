@@ -504,7 +504,7 @@ document.addEventListener('keydown', (e) => {
   } else if (e.key === 'Escape' && !els.pattern.hidden) {
     togglePattern(false);
   } else if (e.key === 'h' || e.key === 'H' || e.key === '?') {
-    showMenu(els.hud.hidden);
+    showMenu(els.hud.hidden === true);
   } else {
     handled = false;
   }
