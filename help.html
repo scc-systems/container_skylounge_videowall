@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Video wall help</title>
+    <style>
+      :root {
+        --bg: #111316;
+        --panel: #1a1d22;
+        --line: #2c3038;
+        --text: #e8eaed;
+        --muted: #9aa0a8;
+        --accent: #4aa3ff;
+        --warn: #ffb547;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 24px 16px 64px;
+      }
+      h1 {
+        font-size: 1.7rem;
+        margin-bottom: 0.2em;
+      }
+      h2 {
+        margin-top: 2em;
+        padding-top: 1em;
+        border-top: 1px solid var(--line);
+        font-size: 1.25rem;
+      }
+      h3 {
+        font-size: 1rem;
+        margin-bottom: 0.2em;
+      }
+      a {
+        color: var(--accent);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .tip {
+        background: var(--panel);
+        border-left: 3px solid var(--warn);
+        padding: 10px 14px;
+        border-radius: 4px;
+      }
+      .download {
+        display: inline-block;
+        background: var(--accent);
+        color: #04111f;
+        font-weight: 600;
+        padding: 10px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+      }
+      kbd {
+        font: 0.85em ui-monospace, monospace;
+        border: 1px solid var(--line);
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        padding: 0 4px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 6px 8px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      .wall {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        aspect-ratio: 8 / 3;
+        max-width: 480px;
+        background: #000;
+        padding: 4px;
+        border-radius: 4px;
+      }
+      .wall div {
+        background: #233;
+        display: grid;
+        place-items: center;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="./">← Back to the video wall</a></p>
+      <h1>Using the video wall</h1>
+      <p class="muted">The wall is 6 screens, 3 wide and 2 high. Its shape is 8:3, much wider than a normal 16:9 slide.</p>
+      <div class="wall" aria-label="3 by 2 screens">
+        <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div>
+      </div>
+
+      <h2>Quick start</h2>
+      <ol>
+        <li>Plug in the wall cable.</li>
+        <li>
+          Set the laptop to <b>extend</b> its display to the wall. Do not mirror it.
+          <ul>
+            <li>Windows: press <kbd>Win</kbd> + <kbd>P</kbd> and pick <b>Extend</b>.</li>
+            <li>
+              Mac: open <b>System Settings → Displays</b>. Select the wall and set <b>Use as</b> to
+              <b>Extended display</b> (not “Mirror”).
+            </li>
+          </ul>
+        </li>
+        <li>Open the video wall page in Chrome or Edge (Safari and Firefox work, but cannot pick the screen for you).</li>
+        <li>Open a PDF, drop an image or video, or share a window.</li>
+        <li>Click <b>Show on wall</b>. Press <kbd>Esc</kbd> to come back.</li>
+      </ol>
+      <p class="tip">
+        Why extend? The page squashes the picture to fit the wall, and that only works if the wall gets its own
+        1920 × 1080 picture. A mirrored MacBook sends its own 16:10 shape, and the picture comes out the wrong
+        shape. The page warns you when this happens.
+      </p>
+
+      <h2>Showing PowerPoint</h2>
+      <h3>Option 1: export to PDF (sharpest, simplest)</h3>
+      <ul>
+        <li>PowerPoint for Windows: <b>File → Export → Create PDF/XPS</b>.</li>
+        <li>PowerPoint for Mac: <b>File → Export</b>, and set <b>File Format</b> to PDF.</li>
+        <li>Keynote: <b>File → Export To → PDF</b>.</li>
+        <li>Google Slides: <b>File → Download → PDF document</b>.</li>
+      </ul>
+      <p>
+        Then open the PDF on the video wall page. Change pages with the arrow keys, <kbd>Page Up</kbd> /
+        <kbd>Page Down</kbd>, or a presentation clicker. A PDF has no animations or embedded video.
+      </p>
+
+      <h3>Option 2: share the slideshow window (keeps animations and video)</h3>
+      <ol>
+        <li>
+          In PowerPoint, run the show in a window: <b>Slide Show → Set Up Slide Show → Browsed by an individual
+          (window)</b>, then start the show. In Keynote use <b>Play → Play Slideshow in Window</b>.
+        </li>
+        <li>On the video wall page, click <b>Share a window</b> and pick the slideshow window.</li>
+        <li>Click <b>Show on wall</b>, then click once on the slideshow window so your clicker controls it.</li>
+      </ol>
+      <p class="tip">
+        <b>Mac, first time only:</b> macOS asks for permission to record the screen. Open
+        <b>System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording</b>, turn on your browser,
+        then quit and reopen the browser.
+      </p>
+
+      <h2>Making slides for the wall</h2>
+      <p>
+        Normal 16:9 slides work: they show in the middle with black bars at the sides, or on the left 2 × 2 screens
+        (choose <b>Left 2 × 2 panels</b>, which also shows a clock or the next slide on the right). To fill the whole
+        wall, make your slides 8:3.
+      </p>
+      <p><a class="download" href="videowall-8x3-template.pptx" download>Download the 8:3 PowerPoint template</a></p>
+      <p>
+        The template is 40.64 × 15.24 cm (16 × 6 inches). It has red guides on the bezels. Turn them on with
+        <b>View → Guides</b>; they do not show in the slideshow or the PDF. The first slide explains the layout:
+        delete it before you present.
+      </p>
+      <p>To set up your own deck: <b>Design → Slide Size → Custom Slide Size</b>, width 40.64 cm, height 15.24 cm.</p>
+      <h3>Tips</h3>
+      <ul>
+        <li>
+          <b>Keep text off the middle line.</b> The horizontal bezel runs across the whole wall at half height and cuts
+          lines of text in two. Put titles in the top row of screens and body text in the bottom row, or keep text
+          inside one screen.
+        </li>
+        <li>The two vertical bezels are at one third and two thirds of the width. Avoid putting faces or small text on them.</li>
+        <li>
+          <b>Do not make images bigger than you need.</b> The wall gets a 1920 × 1080 signal, so a full-wall picture
+          needs at most about 2880 × 1080 pixels. Bigger images only make the file slower.
+        </li>
+        <li>Use large text. People stand far back from a wall.</li>
+      </ul>
+
+      <h2>Keys and clicker</h2>
+      <table>
+        <tr><th>Key</th><th>What it does</th></tr>
+        <tr><td><kbd>→</kbd> <kbd>↓</kbd> <kbd>Page Down</kbd> <kbd>Space</kbd></td><td>Next page or image</td></tr>
+        <tr><td><kbd>←</kbd> <kbd>↑</kbd> <kbd>Page Up</kbd></td><td>Previous page or image</td></tr>
+        <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>First / last page</td></tr>
+        <tr><td><kbd>Space</kbd> (video)</td><td>Play / pause. <kbd>←</kbd> <kbd>→</kbd> skip 5 seconds, <kbd>M</kbd> mute</td></tr>
+        <tr><td><kbd>B</kbd> or <kbd>.</kbd></td><td>Black screen on / off</td></tr>
+        <tr><td><kbd>F</kbd> or <kbd>F5</kbd></td><td>Show on wall (full screen)</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Leave full screen</td></tr>
+        <tr><td><kbd>L</kbd></td><td>Switch layout: centred or left 2 × 2</td></tr>
+        <tr><td><kbd>C</kbd></td><td>Right column: clock, next slide or blank</td></tr>
+        <tr><td><kbd>T</kbd></td><td>Test pattern</td></tr>
+        <tr><td><kbd>H</kbd></td><td>Show or hide the on-wall menu (it hides itself after a few seconds)</td></tr>
+      </table>
+
+      <h2>Something looks wrong?</h2>
+      <ul>
+        <li>
+          <b>Everything is too wide or too narrow:</b> the laptop is probably mirroring. Set it to extend (see Quick
+          start). Then press <kbd>T</kbd>: the circles in the test pattern should be round and the red lines should
+          sit on the bezels.
+        </li>
+        <li>
+          <b>The page opened on the laptop screen, not the wall:</b> in Chrome or Edge, click <b>Find the wall
+          display</b> and allow it, then choose the wall in the list. In other browsers, drag the window onto the wall
+          first.
+        </li>
+        <li><b>Screen share is black on a Mac:</b> give the browser screen-recording permission (see above) and restart it.</li>
+      </ul>
+      <p class="muted">Your files never leave your laptop. This page has no server and uploads nothing.</p>
+    </main>
+  </body>
+</html>

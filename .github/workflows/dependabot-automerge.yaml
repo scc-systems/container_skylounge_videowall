@@ -1,0 +1,109 @@
+name: Dependabot Auto-merge
+
+# Tests a Dependabot PR, merges it, and releases it as the next patch version
+# so watchtower (following the major tag) deploys it. See README's
+# "Dependency updates" section.
+
+on:
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+env:
+  # GitHub user told when an update needs attention.
+  MAINTAINER: mavi0
+
+# One at a time: each merge moves main and the latest tag.
+concurrency:
+  group: dependabot-automerge
+
+jobs:
+  automerge:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0   # tags, to work out the next version
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: 'lts/*'
+        cache: 'npm'
+
+    - name: Test
+      run: |
+        npm ci
+        npm test
+
+    # Same image the release will build, minus the push. Checks the site
+    # builds and the new nginx serves it.
+    - name: Build and smoke-test image
+      run: |
+        docker build -t videowall:check .
+        docker run -d --name check -p 8080:8080 videowall:check
+        for i in $(seq 1 10); do
+          curl -fsS http://localhost:8080/ > /dev/null && exit 0
+          sleep 1
+        done
+        docker logs check
+        exit 1
+
+    - name: Merge
+      run: gh pr merge --squash --delete-branch "$PR_URL"
+      env:
+        PR_URL: ${{ github.event.pull_request.html_url }}
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    # Action bumps change only CI, not the image, so they don't need a release.
+    - name: Check whether the image changes
+      id: changes
+      run: |
+        if gh pr diff --name-only "$PR_URL" | grep -qv '^\.github/'; then
+          echo "release=true" >> "$GITHUB_OUTPUT"
+        fi
+      env:
+        PR_URL: ${{ github.event.pull_request.html_url }}
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Tag next patch release
+      id: tag
+      if: steps.changes.outputs.release == 'true'
+      run: |
+        set -eu
+        git fetch origin main --tags
+        latest=$(git tag --list 'v*.*.*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n1 || true)
+        latest=${latest:-v0.0.0}   # no release yet: the first one is v0.0.1
+        IFS=. read -r major minor patch <<< "${latest#v}"
+        next="v${major}.${minor}.$((patch + 1))"
+        git tag "$next" origin/main
+        git push origin "$next"
+        echo "tag=$next" >> "$GITHUB_OUTPUT"
+
+    # Pushes made with GITHUB_TOKEN don't trigger workflows, so start the
+    # release build explicitly.
+    - name: Build release
+      if: steps.changes.outputs.release == 'true'
+      run: gh workflow run build.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG"
+      env:
+        TAG: ${{ steps.tag.outputs.tag }}
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    # Nobody is emailed about failed Dependabot runs, so assign the PR.
+    - name: Ask for help
+      if: failure()
+      run: |
+        gh pr edit "$PR_URL" --add-assignee "$MAINTAINER"
+        gh pr comment "$PR_URL" --body "Auto-merge failed, so this needs a look: $RUN_URL"
+      env:
+        PR_URL: ${{ github.event.pull_request.html_url }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Video wall</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <h1>Video wall <span id="version" class="muted small"></span></h1>
+        <nav>
+          <a href="help.html" target="_blank" rel="noopener">Help and PowerPoint template</a>
+        </nav>
+      </header>
+
+      <main class="layout">
+        <section class="preview-col">
+          <div class="preview-label">
+            <span>Wall preview</span>
+            <span id="source-name" class="muted">Nothing loaded</span>
+          </div>
+          <div id="preview">
+            <div id="surface">
+              <div id="stage" class="virtual">
+                <div id="content"></div>
+                <div id="side" hidden>
+                  <div id="clock">
+                    <div class="time"></div>
+                    <div class="date"></div>
+                  </div>
+                  <div id="next-label">Next</div>
+                </div>
+              </div>
+              <div id="real"></div>
+              <div id="top" class="virtual">
+                <div id="bezels" aria-hidden="true"></div>
+                <div id="empty">
+                  <p class="big">Video wall</p>
+                  <p>Open a PDF, drop an image or video, or share a window.</p>
+                </div>
+                <div id="pattern" hidden></div>
+                <div id="blackout" hidden></div>
+                <div id="wall-warn" hidden>
+                  <p></p>
+                  <button type="button" data-action="dismiss-warn">Dismiss</button>
+                </div>
+                <div id="hint" class="fade">Press <kbd>H</kbd> to show the menu</div>
+                <div id="hud" hidden>
+                  <span id="hud-status"></span>
+                  <button type="button" data-action="prev" title="Previous (←)">◀</button>
+                  <button type="button" data-action="next" title="Next (→)">▶</button>
+                  <button type="button" data-action="layout" title="Layout (L)">Layout</button>
+                  <button type="button" data-action="side" title="Right column (C)">Right column</button>
+                  <button type="button" data-action="pattern" title="Test pattern (T)">Test pattern</button>
+                  <button type="button" data-action="blackout" title="Black screen (B)">Black</button>
+                  <button type="button" data-action="exit" title="Leave full screen (Esc)">Exit</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pager">
+            <button type="button" data-action="prev" title="Previous (←)">◀ Prev</button>
+            <span id="status" class="muted"></span>
+            <button type="button" data-action="next" title="Next (→)">Next ▶</button>
+          </div>
+          <p class="muted small">
+            The preview shows the wall the right shape. Thin lines mark the panel bezels. Keys:
+            <kbd>←</kbd> <kbd>→</kbd> or a clicker to change page, <kbd>Space</kbd> play/pause video,
+            <kbd>B</kbd> black screen, <kbd>L</kbd> layout, <kbd>T</kbd> test pattern, <kbd>F</kbd> show on wall.
+          </p>
+        </section>
+
+        <section class="controls">
+          <div class="card">
+            <h2>1. Choose what to show</h2>
+            <div class="buttons">
+              <button type="button" data-action="open">Open PDF, image or video…</button>
+              <button type="button" data-action="share">Share a window…</button>
+              <button type="button" data-action="pattern">Test pattern</button>
+              <button type="button" data-action="clear" class="quiet">Clear</button>
+            </div>
+            <p class="muted small">
+              You can also drag a file onto this page. Files stay on your laptop: nothing is uploaded.
+              For PowerPoint, export to PDF, or run the slideshow in a window and share it.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>2. Layout</h2>
+            <fieldset class="seg" id="layout-choice">
+              <legend class="sr">Layout</legend>
+              <label><input type="radio" name="layout" value="centre" /> Centred</label>
+              <label><input type="radio" name="layout" value="left" /> Left 2 × 2 panels</label>
+            </fieldset>
+            <p class="muted small">
+              16:9 slides get black bars on both sides when centred. “Left” puts them on the left 2 × 2
+              panels, which are exactly 16:9 and have fewer bezel cuts.
+            </p>
+            <fieldset class="seg" id="side-choice">
+              <legend>Right-hand column (left layout only)</legend>
+              <label><input type="radio" name="side" value="clock" /> Clock</label>
+              <label><input type="radio" name="side" value="next" /> Next slide</label>
+              <label><input type="radio" name="side" value="none" /> Blank</label>
+            </fieldset>
+          </div>
+
+          <div class="card">
+            <h2>3. Show on the wall</h2>
+            <div id="screens"></div>
+            <button type="button" data-action="wall" class="primary">Show on wall</button>
+            <p class="muted small">Press <kbd>Esc</kbd> on the wall to come back here.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="drop" hidden><p>Drop to show on the wall</p></div>
+    <div id="toast" role="status" hidden></div>
+    <input id="file" type="file" accept=".pdf,application/pdf,image/*,video/*" multiple hidden />
+
+    <dialog id="share-hint">
+      <form method="dialog">
+        <h2>Share a window</h2>
+        <ol>
+          <li>
+            In PowerPoint, run the slideshow in a window: <b>Slide Show → Set Up Slide Show → Browsed by an
+            individual (window)</b>, then start the show. In Keynote use <b>Play → Play Slideshow in Window</b>.
+          </li>
+          <li>Click <b>Continue</b> and pick that window.</li>
+          <li>Click on the slideshow window once, so your clicker controls it.</li>
+        </ol>
+        <div id="mac-note" hidden>
+          <h3>Mac: first time only</h3>
+          <p>
+            macOS asks for permission to record the screen. Open <b>System Settings → Privacy &amp; Security →
+            Screen &amp; System Audio Recording</b>, turn on your browser, and then quit and reopen the
+            browser.
+          </p>
+        </div>
+        <div class="buttons end">
+          <button value="cancel" class="quiet">Cancel</button>
+          <button value="ok" class="primary">Continue</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
