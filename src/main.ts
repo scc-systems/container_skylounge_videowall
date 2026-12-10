@@ -1,5 +1,9 @@
 // The laptop page: controls, a preview of the wall, and the wall window.
 
+import '@fontsource/roboto-slab/400.css';
+import '@fontsource/roboto-slab/500.css';
+import '@fontsource/atkinson-hyperlegible-next/300.css';
+import '@fontsource/atkinson-hyperlegible-next/400.css';
 import './surface.css';
 import './controller.css';
 import type { CropMode } from './crop';
@@ -21,6 +25,8 @@ import {
 } from './screens';
 import { Show, type Content } from './show';
 import { Stage, buildSurface, type SideMode } from './stage';
+import { mountFooter } from './footer';
+import { initTheme } from './theme';
 
 const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
@@ -36,7 +42,7 @@ const els = {
   muteBtn: $('#mute-btn'),
   seek: $<HTMLInputElement>('#seek'),
   volume: $<HTMLInputElement>('#volume'),
-  loop: $<HTMLInputElement>('#loop'),
+  loopBtn: $('#loop-btn'),
   videoTime: $('#video-time'),
   videoDuration: $('#video-duration'),
   soundBlocked: $('#sound-blocked'),
@@ -692,8 +698,10 @@ function refresh(): void {
     els.videoTime.textContent = formatTime(video.time);
     els.videoDuration.textContent = formatTime(video.duration);
     if (!seeking) els.seek.value = String(video.duration ? Math.round((video.time / video.duration) * 1000) : 0);
-    els.volume.value = String(Math.round(video.volume * 100));
-    els.loop.checked = video.loop;
+    els.volume.value = String(Math.round((video.muted ? 0 : video.volume) * 100));
+    els.loopBtn.setAttribute('aria-pressed', String(video.loop));
+    paintRange(els.seek);
+    paintRange(els.volume);
   }
 
   const share = c instanceof ShareContent ? c : null;
@@ -1038,10 +1046,12 @@ els.volume.addEventListener('input', () => {
   const v = show.content;
   if (v instanceof VideoContent) v.setVolume(Number(els.volume.value) / 100);
 });
-els.loop.addEventListener('change', () => {
-  const v = show.content;
-  if (v instanceof VideoContent) v.setLoop(els.loop.checked);
-});
+/** Sliders show their filled part with a CSS variable (see .player in controller.css). */
+function paintRange(r: HTMLInputElement): void {
+  const pct = ((Number(r.value) - Number(r.min)) / (Number(r.max) - Number(r.min))) * 100;
+  r.style.setProperty('--pct', `${pct}%`);
+}
+for (const r of [els.seek, els.volume]) r.addEventListener('input', () => paintRange(r));
 
 // ---------- Actions ----------
 
@@ -1080,6 +1090,10 @@ const actions: Record<string, () => void> = {
   'video-back': () => video()?.skip(-10),
   'video-forward': () => video()?.skip(10),
   'video-mute': () => video()?.toggleMute(),
+  'video-loop': () => {
+    const v = video();
+    if (v) v.setLoop(!v.loop);
+  },
   'notes-smaller': () => setNotesSize(-0.15),
   'notes-bigger': () => setNotesSize(0.15),
   'add-notes': () => els.pptxFile.click(),
@@ -1087,6 +1101,11 @@ const actions: Record<string, () => void> = {
     show.content?.clearNotes?.();
   },
 };
+
+// ---------- Footer and theme ----------
+
+mountFooter();
+initTheme();
 
 document.addEventListener('click', (e) => {
   const crop = (e.target as HTMLElement).closest<HTMLElement>('[data-crop]');
@@ -1205,8 +1224,6 @@ function toast(msg: string): void {
 
 // ---------- Start ----------
 
-$('#version').textContent = __VERSION__ === 'dev' ? '' : __VERSION__;
-$('#version').title = `commit ${__COMMIT__}`;
 refresh();
 void refreshScreens(false);
 if (!windowManagementSupported()) renderScreens();

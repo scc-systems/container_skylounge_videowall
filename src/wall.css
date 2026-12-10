@@ -14,7 +14,7 @@ body {
   overflow: hidden;
   background: #000;
   color: #eee;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: Aptos, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
 }
 
 #surface-host {
@@ -51,19 +51,32 @@ body.idle * {
 .notice.center p {
   margin: 0.25em 0;
 }
-.notice .kicker {
-  font-size: 4vh;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #6fb4ff;
+.notice .w-time,
+.notice .w-date {
+  font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Aptos, 'Segoe UI', sans-serif;
+}
+.notice .w-time {
+  font-size: 30vh;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.notice .w-date {
+  margin-top: 2vh;
+  font-size: 5.5vh;
+  color: #bec0c2;
+}
+.notice .w-rule {
+  width: 8vh;
+  height: 0.7vh;
+  margin: 5vh auto 4vh;
+  background: #b5121b;
 }
 .notice .big {
-  font-size: 10vh;
-  font-weight: 300;
-}
-.notice .detail {
-  font-size: 4vh;
-  color: #999;
+  font-family: 'Roboto Slab', 'Lexia', Georgia, Cambria, serif;
+  font-size: 5vh;
+  font-weight: 500;
 }
 
 .notice.banner {
@@ -73,13 +86,13 @@ body.idle * {
   transform: translateX(-50%);
   max-width: 80%;
   padding: 1.6vh 3vh;
-  border-radius: 1vh;
-  background: rgb(20 40 70 / 0.92);
-  border: 2px solid #4aa3ff;
+  border-radius: 0;
+  background: rgb(30 31 31 / 0.94);
+  border-left: 0.6vh solid #fd9029;
   text-align: center;
   line-height: 1.4;
 }
 .notice.banner.bad {
-  background: rgb(60 12 12 / 0.95);
-  border-color: #ff6464;
+  background: #b5121b;
+  border-color: #fff;
 }

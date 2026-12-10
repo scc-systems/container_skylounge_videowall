@@ -3,172 +3,121 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>SkyLounge Video Wall help</title>
-    <style>
-      :root {
-        --bg: #111316;
-        --panel: #1a1d22;
-        --line: #2c3038;
-        --text: #e8eaed;
-        --muted: #9aa0a8;
-        --accent: #4aa3ff;
-        --warn: #ffb547;
-        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-        color-scheme: dark;
-      }
-      html {
-        -webkit-text-size-adjust: 100%;
-        text-size-adjust: 100%;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        line-height: 1.6;
-      }
-      main {
-        max-width: 760px;
-        margin: 0 auto;
-        padding: 24px 16px 64px;
-      }
-      h1 {
-        font-size: 1.7rem;
-        margin-bottom: 0.2em;
-      }
-      h2 {
-        margin-top: 2em;
-        padding-top: 1em;
-        border-top: 1px solid var(--line);
-        font-size: 1.25rem;
-      }
-      h3 {
-        font-size: 1rem;
-        margin-bottom: 0.2em;
-      }
-      a {
-        color: var(--accent);
-      }
-      .muted {
-        color: var(--muted);
-      }
-      .tip {
-        background: var(--panel);
-        border-left: 3px solid var(--warn);
-        padding: 10px 14px;
-        border-radius: 4px;
-      }
-      .download {
-        display: inline-block;
-        background: var(--accent);
-        color: #04111f;
-        font-weight: 600;
-        padding: 10px 16px;
-        border-radius: 6px;
-        text-decoration: none;
-      }
-      kbd {
-        font: 0.85em ui-monospace, monospace;
-        border: 1px solid var(--line);
-        border-bottom-width: 2px;
-        border-radius: 4px;
-        padding: 0 4px;
-      }
-      table {
-        border-collapse: collapse;
-        width: 100%;
-      }
-      td,
-      th {
-        text-align: left;
-        padding: 6px 8px;
-        border-bottom: 1px solid var(--line);
-        vertical-align: top;
-      }
-      .wall {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 4px;
-        aspect-ratio: 8 / 3;
-        max-width: 480px;
-        background: #000;
-        padding: 4px;
-        border-radius: 4px;
-      }
-      .wall div {
-        background: #233;
-        display: grid;
-        place-items: center;
-        font-size: 0.8rem;
-        color: var(--muted);
-      }
-    </style>
+    <script>
+      // Apply the saved theme before the page draws (no light flash in dark mode).
+      try {
+        const t = localStorage.getItem('videowall.theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
   </head>
   <body>
-    <main>
-      <p><a href="./">← Back to the video wall</a></p>
-      <h1>Using the InfoLab21 SkyLounge Video Wall</h1>
-      <p class="muted">The wall is 6 screens, 3 wide and 2 high. Its shape is 8:3, much wider than a normal 16:9 slide.</p>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div>
+          <h1>SkyLounge Video Wall</h1>
+        </div>
+        <img class="logo logo-on-light" src="/logos/scc-lancaster.svg" alt="Lancaster University — School of Computing &amp; Communications" />
+        <img class="logo logo-on-dark" src="/logos/scc-lancaster-white.svg" alt="Lancaster University — School of Computing &amp; Communications" />
+      </div>
+    </header>
+    <div class="brand-band" aria-hidden="true"></div>
+    <main class="help">
+      <p class="back"><a href="./">← Back to the video wall</a></p>
+      <h1>Using the SkyLounge Video Wall</h1>
+      <p>
+        The video wall is 6 screens, 3 wide and 2 high. Its shape is 8:3, much wider than a normal 16:9 slide. You
+        control it from your own laptop, at
+        <a href="https://skylounge-videowall.scc.lancs.ac.uk">https://skylounge-videowall.scc.lancs.ac.uk</a>.
+      </p>
       <div class="wall" aria-label="3 by 2 screens">
         <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div>
       </div>
 
       <h2>Quick start</h2>
       <ol>
-        <li>Plug in the wall cable.</li>
+        <li>Plug the video wall cable into your laptop.</li>
         <li>
-          Set the laptop to <b>extend</b> its display to the wall. Do not mirror it.
+          Set the laptop to <b>extend</b> its display to the video wall. Don't mirror it.
           <ul>
             <li>Windows: press <kbd>Win</kbd> + <kbd>P</kbd> and pick <b>Extend</b>.</li>
             <li>
-              Mac: open <b>System Settings → Displays</b>. Select the wall and set <b>Use as</b> to
-              <b>Extended display</b> (not “Mirror”).
+              Mac: open <b>System Settings → Displays</b>, select the video wall and set <b>Use as</b> to
+              <b>Extended display</b>, not Mirror.
             </li>
           </ul>
         </li>
-        <li>Open the video wall page in Chrome or Edge (Safari and Firefox work, but cannot pick the screen for you).</li>
-        <li>Open a PDF, drop an image or video, or share a window.</li>
         <li>
-          Click <b>Open video wall</b>. A second window opens on the video wall; the first time, Chrome asks to see
-          your displays, so allow it. Click <b>Go full screen</b> (or click once on the video wall).
+          Open <a href="https://skylounge-videowall.scc.lancs.ac.uk">the laptop page</a> in Chrome or Edge. Safari and
+          Firefox work too, but you'll have to drag the video wall window onto the video wall yourself.
         </li>
         <li>
-          Control everything from the laptop page: it shows a preview of the wall, the next slide, and video
-          controls. Your clicker works whichever window you last clicked. Close the wall window when you finish.
+          Click <b>Open file…</b> (PowerPoint, PDF, image or video) or drag files onto the page. To show another
+          window, click <b>Share a window…</b>. Everything you open goes in the queue.
+        </li>
+        <li>
+          Click <b>Open video wall</b>. The video wall window opens on the video wall. The first time, Chrome asks to
+          see your displays: allow it. Then click <b>Go full screen</b>, or click once on the video wall.
+        </li>
+        <li>
+          Present from the laptop page. Your clicker works whichever window you last clicked. When you finish, click
+          <b>Close video wall</b>.
         </li>
       </ol>
       <p class="tip">
-        Why extend? The page squashes the picture to fit the wall, and that only works if the wall gets its own
-        1920 × 1080 picture. A mirrored MacBook sends its own 16:10 shape, and the picture comes out the wrong
-        shape. The page warns you when this happens.
+        <b>Why extend?</b> Extending gives you two screens: the video wall window fills the video wall, and the laptop
+        page, with your preview, queue and speaker notes, stays on your laptop where only you can see it. Mirroring
+        shows the same thing on both, so the room would see your notes and controls. The picture would also be the
+        wrong shape: the page squashes it to fit the video wall, and that only works when the video wall gets its own
+        1920 × 1080 picture. A mirrored MacBook sends its own 16:10 picture instead. The laptop page warns you when
+        this happens.
       </p>
+
+      <h2>The laptop page</h2>
+      <ul>
+        <li><b>Preview:</b> what's on the video wall, the right shape, with thin lines on the bezels.</li>
+        <li>
+          <b>Video wall:</b> opens and closes the video wall window, and shows its state: <b>Off</b>, <b>Not full
+          screen</b> or <b>Live</b>.
+        </li>
+        <li><b>Queue:</b> everything you've opened. See below.</li>
+        <li><b>Up next:</b> the next slide, or the next item in the queue, and how long you've been live.</li>
+        <li><b>Speaker notes:</b> the notes for the slide on the video wall. Use <b>A−</b> and <b>A+</b> to change the size.</li>
+        <li>
+          <b>Layout:</b> <b>Centred</b>, or <b>Left 2 × 2 screens</b> with a clock or the next slide in the right-hand
+          column. <b>Test pattern</b> and <b>Black screen</b> are here too.
+        </li>
+        <li><b>Theme:</b> at the bottom of the page, choose Auto, Light or Dark.</li>
+      </ul>
 
       <h2>The queue</h2>
       <p>
-        Everything you open goes in the <b>Queue</b> on the laptop page: a PowerPoint deck, a video, some photos, a
-        shared window. Click an item to show it on the video wall, drag items to reorder them, and remove them with
-        <b>×</b>. Opening more files adds them to the end without changing what's on the video wall.
+        Everything you open goes in the <b>Queue</b>: a PowerPoint deck, a video, some photos, a shared window. Click
+        an item to show it on the video wall, drag items to reorder them, and remove them with <b>×</b>. Opening more
+        files adds them to the end without changing what's on the video wall.
       </p>
       <p>
-        With a clicker you can go through the whole queue: after the last slide, <b>Next</b> moves on to the next item,
-        and the laptop shows what's next. A video pauses when you move away from it, and each item remembers where it
-        was when you come back.
+        With a clicker you can go through the whole queue: after the last slide, <b>Next</b> moves on to the next
+        item, and <b>Up next</b> shows what's coming. A video pauses when you move away from it, and each item
+        remembers where it was when you come back. The queue empties when you reload or close the laptop page.
       </p>
 
       <h2>Showing your slides</h2>
       <h3>PowerPoint: open the .pptx (easiest)</h3>
       <p>
-        Open your PowerPoint file (.pptx) on the video wall page, or drag it onto the page. The slides go on the video wall
-        and your <b>speaker notes</b> show on the laptop, under the preview. Notes never go on the video wall. Hidden slides
-        are skipped. Change slides with the arrow keys, <kbd>Page Up</kbd> / <kbd>Page Down</kbd>, or a clicker.
+        Open your PowerPoint file (.pptx), or drag it onto the laptop page. The slides go on the video wall and your
+        <b>speaker notes</b> show on the laptop page, never on the video wall. Hidden slides are skipped. Change slides
+        with the arrow keys, <kbd>Page Up</kbd> / <kbd>Page Down</kbd>, or a clicker.
       </p>
       <p>
-        The page draws the slides itself, so <b>animations, transitions and embedded video don't play</b>: everything on
-        a slide shows at once. Fonts the laptop doesn't have are replaced by lookalikes; Calibri, Cambria, Arial, Times
-        New Roman and Courier New look right. For other fonts (Aptos, the newer Office default, or a brand font), embed
-        them when you save: <b>PowerPoint → Settings → Save → Embed fonts in the file</b> on a Mac, or <b>File → Options →
-        Save</b> on Windows. The page warns you if a font is missing.
+        The laptop page draws the slides itself, so <b>animations, transitions and embedded video don't play</b>:
+        everything on a slide shows at once. Fonts the laptop doesn't have are replaced by lookalikes; Calibri,
+        Cambria, Arial, Times New Roman and Courier New look right. For other fonts, such as Aptos (the newer Office
+        default) or a brand font, embed them when you save: <b>PowerPoint → Settings → Save → Embed fonts in the
+        file</b> on a Mac, or <b>File → Options → Save</b> on Windows. The laptop page warns you if a font is missing.
       </p>
 
       <h3>If a slide looks wrong: export to PDF as well</h3>
@@ -180,75 +129,54 @@
       </ul>
       <p>
         A PDF is exactly what PowerPoint drew, so it always looks right. Open the PDF and the .pptx together (select
-        both, or drag both onto the page): the PDF goes on the video wall and the notes come from the .pptx. Export the PDF
-        again whenever you change the slides, so the notes stay on the right pages. Keynote and Google Slides users:
-        use the PDF on its own.
+        both, or drag both onto the page): the PDF goes on the video wall and the notes come from the .pptx. Export
+        the PDF again whenever you change the slides, so the notes stay on the right slides. Keynote and Google Slides
+        users: use the PDF on its own.
       </p>
 
-      <h3>Need animations or video? Share the slideshow window</h3>
-      <ol>
-        <li>
-          In PowerPoint, run the show in a window: <b>Slide Show → Set Up Slide Show → Browsed by an individual
-          (window)</b>, then start the show. In Keynote use <b>Play → Play Slideshow in Window</b>.
-        </li>
-        <li>On the video wall page, click <b>Share a window</b> and pick the slideshow window.</li>
-        <li>Click <b>Open video wall</b>, then click once on the slideshow window so your clicker controls it.</li>
-      </ol>
-      <p>
-        You can also run the slideshow full screen on the laptop screen and share the whole screen. PowerPoint then
-        adds black bars around the slide. The video wall page crops them off for you (<b>Crop: Auto</b>), so the
-        slide still fills the wall. If Auto gets it wrong, for example on a slide with a black background, choose
-        <b>8:3</b> for slides made with the wall template, or <b>16:9</b> for normal slides.
-      </p>
-      <p class="tip">
-        <b>Mac, first time only:</b> macOS asks for permission to record the screen. Open
-        <b>System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording</b>, turn on your browser,
-        then quit and reopen the browser.
-      </p>
-
-      <h2>Making slides for the wall</h2>
+      <h2>Making slides for the video wall</h2>
       <p>
         Normal 16:9 slides work: they show in the middle with black bars at the sides, or on the left 2 × 2 screens
-        (choose <b>Left 2 × 2 panels</b>, which also shows a clock or the next slide on the right). To fill the whole
-        wall, make your slides 8:3.
+        with <b>Left 2 × 2 screens</b>. To fill the whole video wall, make your slides 8:3.
       </p>
       <p><a class="download" href="videowall-8x3-template.pptx" download>Download the 8:3 PowerPoint template</a></p>
       <p>
-        The template is 40.64 × 15.24 cm (16 × 6 inches). It has red guides on the bezels. Turn them on with
-        <b>View → Guides</b>; they do not show in the slideshow or the PDF. The first slide explains the layout:
-        delete it before you present.
+        The template is 40.64 × 15.24 cm (16 × 6 inches). It has red guides on the bezels: turn them on with
+        <b>View → Guides</b>. They don't show in the slideshow or the PDF. The first slide explains the layout; delete
+        it before you present.
       </p>
       <p>To set up your own deck: <b>Design → Slide Size → Custom Slide Size</b>, width 40.64 cm, height 15.24 cm.</p>
       <h3>Tips</h3>
       <ul>
         <li>
-          <b>Keep text off the middle line.</b> The horizontal bezel runs across the whole wall at half height and cuts
-          lines of text in two. Put titles in the top row of screens and body text in the bottom row, or keep text
-          inside one screen.
+          <b>Keep text off the middle line.</b> The horizontal bezel runs across the whole video wall at half height and
+          cuts lines of text in two. Put titles in the top row of screens and body text in the bottom row, or keep
+          text inside one screen.
         </li>
         <li>The two vertical bezels are at one third and two thirds of the width. Avoid putting faces or small text on them.</li>
         <li>
-          <b>Do not make images bigger than you need.</b> The wall gets a 1920 × 1080 signal, so a full-wall picture
-          needs at most about 2880 × 1080 pixels. Bigger images only make the file slower.
+          <b>Don't make images bigger than you need.</b> The video wall gets a 1920 × 1080 picture, so a full-width
+          image needs at most about 2880 × 1080 pixels. Bigger images only make the file slower.
         </li>
-        <li>Use large text. People stand far back from a wall.</li>
+        <li>Use large text. People stand a long way back from a video wall.</li>
       </ul>
 
       <h2>Keys and clicker</h2>
+      <p>Keys work on the laptop page and in the video wall window.</p>
       <table>
         <tr><th>Key</th><th>What it does</th></tr>
-        <tr><td><kbd>→</kbd> <kbd>↓</kbd> <kbd>Page Down</kbd> <kbd>Space</kbd></td><td>Next page or image</td></tr>
-        <tr><td><kbd>←</kbd> <kbd>↑</kbd> <kbd>Page Up</kbd></td><td>Previous page or image</td></tr>
-        <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>First / last page</td></tr>
+        <tr><td><kbd>→</kbd> <kbd>↓</kbd> <kbd>Page Down</kbd> <kbd>Space</kbd></td><td>Next slide or image</td></tr>
+        <tr><td><kbd>←</kbd> <kbd>↑</kbd> <kbd>Page Up</kbd></td><td>Previous slide or image</td></tr>
+        <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>First / last slide</td></tr>
         <tr><td><kbd>Page Down</kbd> on the last slide</td><td>Next item in the queue (<kbd>Page Up</kbd> on the first slide goes back)</td></tr>
         <tr><td><kbd>]</kbd> / <kbd>[</kbd></td><td>Next / previous item in the queue</td></tr>
         <tr><td><kbd>Space</kbd> (video)</td><td>Play / pause. <kbd>←</kbd> <kbd>→</kbd> skip 10 seconds, <kbd>↑</kbd> <kbd>↓</kbd> volume, <kbd>M</kbd> mute, <kbd>Home</kbd> start again</td></tr>
         <tr><td><kbd>B</kbd> or <kbd>.</kbd></td><td>Black screen on / off</td></tr>
-        <tr><td><kbd>F5</kbd></td><td>Open the video wall, or go full screen if it is already open</td></tr>
+        <tr><td><kbd>F5</kbd></td><td>Open video wall, or go full screen if it's already open</td></tr>
         <tr><td><kbd>F</kbd> (in the video wall window)</td><td>Go full screen again after <kbd>Esc</kbd></td></tr>
         <tr><td><kbd>Esc</kbd></td><td>Leave full screen</td></tr>
-        <tr><td><kbd>L</kbd></td><td>Switch layout: centred or left 2 × 2</td></tr>
-        <tr><td><kbd>C</kbd></td><td>Right column: clock, next slide or blank</td></tr>
+        <tr><td><kbd>L</kbd></td><td>Layout: Centred or Left 2 × 2 screens</td></tr>
+        <tr><td><kbd>C</kbd></td><td>Right-hand column: clock, next slide or blank</td></tr>
         <tr><td><kbd>T</kbd></td><td>Test pattern</td></tr>
       </table>
 
@@ -261,27 +189,33 @@
         </li>
         <li>
           <b>The video wall window opened on the laptop screen:</b> in Chrome or Edge, click <b>Find the video wall
-          display</b> and allow it, then choose the wall in the list. Close the wall window and open it again. In other browsers, drag
-          the wall window onto the wall and click on it.
+          display</b> on the laptop page and allow it, choose the video wall in the list, then click <b>Close video
+          wall</b> and <b>Open video wall</b> again. In other browsers, drag the video wall window onto the video wall
+          and click on it.
         </li>
         <li>
-          <b>“The browser blocked the wall window”:</b> allow pop-ups for this site (the icon at the right of the
-          address bar), then click <b>Open video wall</b> again.
+          <b>“The browser blocked the video wall window”:</b> allow pop-ups for this site (the icon at the right of
+          the address bar), then click <b>Open video wall</b> again.
         </li>
         <li>
-          <b>No sound from a video:</b> click once on the video wall. Browsers only play sound in a window
-          after someone has clicked in it.
+          <b>No sound from a video:</b> click once on the video wall. Browsers only play sound in a window after
+          someone has clicked in it.
         </li>
         <li id="window-mode">
-          <b>This page disappears when the wall goes full screen (Mac):</b> on a Mac, full screen puts the window in
-          its own Space. If <b>Displays have separate Spaces</b> is turned off, that Space covers every display. Press <kbd>Esc</kbd> on the video wall,
-          then click <b>Use window mode</b> on this page: the wall window is stretched over the wall without full
-          screen, so it shows a thin title bar, but you can see both. To use full screen, open <b>System Settings →
-          Desktop &amp; Dock</b>, turn on <b>Displays have separate Spaces</b>, and log out and back in.
+          <b>The laptop page disappears when the video wall goes full screen (Mac):</b> on a Mac, full screen puts the
+          window in its own Space. If <b>Displays have separate Spaces</b> is turned off, that Space covers every
+          display. Press <kbd>Esc</kbd> on the video wall, then click <b>Use window mode</b> on the laptop page. The
+          video wall window is then stretched over the video wall without going full screen: it shows a thin title
+          bar, but you can see both. To use full screen, open <b>System Settings → Desktop &amp; Dock</b>, turn on
+          <b>Displays have separate Spaces</b>, and log out and back in.
         </li>
-        <li><b>Screen share is black on a Mac:</b> give the browser screen-recording permission (see above) and restart it.</li>
+        <li>
+          <b>A shared window is black on a Mac:</b> open <b>System Settings → Privacy &amp; Security → Screen &amp;
+          System Audio Recording</b>, turn on your browser, then quit and reopen the browser.
+        </li>
       </ul>
-      <p class="muted">Your files never leave your laptop. This page has no server and uploads nothing.</p>
     </main>
+    <footer class="site-footer" id="site-footer"></footer>
+    <script type="module" src="/src/help.ts"></script>
   </body>
 </html>

@@ -2,6 +2,7 @@
 // it. Each output (the laptop preview and the wall window) is a Stage, and
 // each Stage gets its own View of the current content.
 
+import { clockText } from './brand';
 import type { Layout } from './geometry';
 import type { SideMode, Stage } from './stage';
 import { testPatternSvg } from './testpattern';
@@ -152,7 +153,9 @@ export class Show {
     if (this.pattern && !pattern.firstChild) pattern.innerHTML = testPatternSvg();
     pattern.hidden = !this.pattern;
     s.q('.blackout').hidden = !this.blackout;
-    s.q('.empty').hidden = !!this.content || this.pattern;
+    const empty = !!this.content || this.pattern;
+    s.q('.empty').hidden = empty;
+    if (!empty) this.tickIdle(s);
 
     const c = this.content;
     const hasSide = !!s.sideRect();
@@ -166,12 +169,24 @@ export class Show {
   }
 
   private tickClocks(): void {
-    for (const s of this.stages) if (!s.q('.clock').hidden && s.sideRect()) this.tickClock(s);
+    for (const s of this.stages) {
+      if (!s.q('.clock').hidden && s.sideRect()) this.tickClock(s);
+      if (!s.q('.empty').hidden) this.tickIdle(s);
+    }
   }
 
   private tickClock(s: Stage): void {
-    const now = new Date();
-    s.q('.clock .time').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    s.q('.clock .date').textContent = now.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' });
+    const { time, date } = clockText();
+    s.q('.clock .time').textContent = time;
+    s.q('.clock .date').textContent = date;
+  }
+
+  /** The idle screen's big clock. */
+  private tickIdle(s: Stage): void {
+    const { time, date } = clockText();
+    const t = s.q('.idle-time');
+    if (t.textContent !== time) t.textContent = time;
+    const d = s.q('.idle-date');
+    if (d.textContent !== date) d.textContent = date;
   }
 }

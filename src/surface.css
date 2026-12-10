@@ -108,26 +108,47 @@
     linear-gradient(to bottom, transparent calc(50% - 1px), rgb(255 255 255 / 0.25) 0, rgb(255 255 255 / 0.25) calc(50% + 1px), transparent 0);
 }
 
+/* Idle screen: a big clock and where to go to show something. */
 .surface .empty {
-  display: grid;
-  place-content: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  color: #888;
-  font-size: calc(var(--u) * 4);
+  color: #fff;
+  background: #000;
+  font-family: Aptos, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
 }
 .surface .empty p {
-  margin: 0.25em 0;
+  margin: 0;
 }
-.surface .empty .kicker {
-  font-size: calc(var(--u) * 4);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #6fb4ff;
+.surface .idle-time,
+.surface .idle-date,
+.surface .clock {
+  font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Aptos, 'Segoe UI', sans-serif;
 }
-.surface .empty .big {
-  color: #eee;
-  font-size: calc(var(--u) * 10);
+.surface .idle-time {
+  font-size: calc(var(--u) * 30);
   font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.surface .idle-date {
+  margin-top: calc(var(--u) * 2);
+  font-size: calc(var(--u) * 5.5);
+  color: #bec0c2;
+}
+.surface .idle-rule {
+  width: calc(var(--u) * 8);
+  height: calc(var(--u) * 0.7);
+  margin: calc(var(--u) * 5) 0 calc(var(--u) * 4);
+  background: #b5121b;
+}
+.surface .idle-title {
+  font-family: 'Roboto Slab', 'Lexia', Georgia, Cambria, serif;
+  font-size: calc(var(--u) * 5);
+  font-weight: 500;
 }
 
 .surface .pattern svg {

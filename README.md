@@ -1,8 +1,12 @@
-# InfoLab21 SkyLounge Video Wall
+# SkyLounge Video Wall
 
-A static web page for the InfoLab21 SkyLounge video wall: 3 × 2 panels of 16:9 (8:3 overall), driven by a controller that stretches one 1920 × 1080 input across the whole wall. That makes everything 1.5× too wide. The page squashes content horizontally by 2/3, and the wall's stretch restores the correct shape.
+A static web page for the SkyLounge video wall, served at https://skylounge-videowall.scc.lancs.ac.uk: 3 × 2 panels of 16:9 (8:3 overall), driven by a controller that stretches one 1920 × 1080 input across the whole wall. That makes everything 1.5× too wide. The page squashes content horizontally by 2/3, and the wall's stretch restores the correct shape.
 
 People bring their own laptops and open the page. The laptop page is the controller. **Open on the wall** opens a second window (`wall.html`) on the wall display and makes it full screen. Users pick a PDF, an image or video, or a shared window, and control it from the laptop. Nothing is uploaded. There is no server.
+
+## Branding
+
+The laptop page follows the Lancaster University internal-app style in `lu_branding.md` (copied from container_first_aid): LU red as the single accent, square corners, Roboto Slab headings (a free stand-in for the licensed Lexia), Aptos/system body text, and the SCC logo (`public/logos/scc-lancaster.svg`) top right. The licensed brand fonts are not included. The video wall's idle screen shows a clock and the site address.
 
 ## Develop
 

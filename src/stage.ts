@@ -50,9 +50,10 @@ export function buildSurface(doc: Document, isWall: boolean): HTMLElement {
     <div class="top virtual">
       ${isWall ? '' : '<div class="bezels" aria-hidden="true"></div>'}
       <div class="empty">
-        <p class="kicker">InfoLab21</p>
-        <p class="big">SkyLounge Video Wall</p>
-        <p class="sub">${isWall ? 'Choose something to show on the laptop.' : 'Open a file or share a window.'}</p>
+        <div class="idle-time"></div>
+        <div class="idle-date"></div>
+        <div class="idle-rule"></div>
+        <p class="idle-title">SkyLounge Video Wall</p>
       </div>
       <div class="pattern" hidden></div>
       <div class="blackout" hidden>${isWall ? '' : '<span>The wall is black. Press B to bring it back.</span>'}</div>

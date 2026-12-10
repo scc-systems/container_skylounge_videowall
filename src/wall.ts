@@ -5,8 +5,12 @@
 //  - passes keys (clicker, keyboard) back to the laptop,
 //  - shows prompts that only make sense on the wall.
 
+import '@fontsource/roboto-slab/500.css';
+import '@fontsource/atkinson-hyperlegible-next/300.css';
+import '@fontsource/atkinson-hyperlegible-next/400.css';
 import './surface.css';
 import './wall.css';
+import { clockText } from './brand';
 import { isSixteenNine } from './geometry';
 import { FULLSCREEN_MSG, type LaptopWindow, type WallState, type WallWindow } from './link';
 
@@ -63,9 +67,7 @@ function tryAttach(): void {
 function updateNotices(): void {
   const attached = !!state.hooks;
   waiting.hidden = attached;
-  waiting.querySelector('.detail')!.textContent = window.opener
-    ? 'Waiting for the laptop…'
-    : 'Open the video wall page on the laptop, then click “Open on the wall”.';
+  tickWaiting();
   const fs = !!document.fullscreenElement;
   fsPrompt.hidden = fs || !attached || state.windowed;
   // In window mode the title bar takes some height, so check the screen
@@ -121,6 +123,14 @@ document.addEventListener('pointermove', () => {
   idle = window.setTimeout(() => document.body.classList.add('idle'), 2000);
 });
 
+function tickWaiting(): void {
+  if (waiting.hidden) return;
+  const { time, date } = clockText();
+  waiting.querySelector('.w-time')!.textContent = time;
+  waiting.querySelector('.w-date')!.textContent = date;
+}
+
 tryAttach();
 setInterval(tryAttach, 1000);
+setInterval(tickWaiting, 1000);
 void goFullscreen();

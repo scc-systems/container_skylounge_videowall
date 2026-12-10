@@ -3,20 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply the saved theme before the page draws (no light flash in dark mode).
+      try {
+        const t = localStorage.getItem('videowall.theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>InfoLab21 SkyLounge Video Wall</title>
+    <title>SkyLounge Video Wall</title>
   </head>
   <body>
-    <header class="topbar">
-      <div class="brand">
-        <span class="kicker">InfoLab21</span>
-        <h1>SkyLounge Video Wall <span id="version" class="muted"></span></h1>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div>
+          <h1>SkyLounge Video Wall</h1>
+        </div>
+        <img class="logo logo-on-light" src="/logos/scc-lancaster.svg" alt="Lancaster University — School of Computing &amp; Communications" />
+        <img class="logo logo-on-dark" src="/logos/scc-lancaster-white.svg" alt="Lancaster University — School of Computing &amp; Communications" />
       </div>
-      <nav>
-        <a href="help.html" target="_blank" rel="noopener">Help and PowerPoint template</a>
-      </nav>
     </header>
+    <div class="brand-band" aria-hidden="true"></div>
 
     <main class="layout">
       <section class="left">
@@ -56,28 +64,46 @@
         </section>
 
         <!-- Video -->
-        <div id="video-bar" class="transport video" hidden>
-          <button type="button" data-action="video-back" class="icon" title="Back 10 seconds (←)" aria-label="Back 10 seconds">
-            <svg viewBox="0 0 24 24"><path d="M11 6 3 12l8 6zM21 6l-8 6 8 6z" /></svg>
-          </button>
-          <button type="button" data-action="video-toggle" class="icon big" id="play-btn" title="Play / pause (Space)" aria-label="Play">
-            <svg viewBox="0 0 24 24"><path class="when-paused" d="M7 4v16l13-8z" /><path class="when-playing" d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
-          </button>
-          <button type="button" data-action="video-forward" class="icon" title="Forward 10 seconds (→)" aria-label="Forward 10 seconds">
-            <svg viewBox="0 0 24 24"><path d="m13 6 8 6-8 6zM3 6l8 6-8 6z" /></svg>
-          </button>
-          <span id="video-time" class="time">0:00</span>
-          <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" />
-          <span id="video-duration" class="time">0:00</span>
-          <button type="button" data-action="video-mute" class="icon" id="mute-btn" title="Mute (M)" aria-label="Mute">
-            <svg viewBox="0 0 24 24">
-              <path d="M3 9h4l5-4v14l-5-4H3z" />
-              <path class="when-sound" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-              <path class="when-muted" d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          </button>
-          <input id="volume" type="range" min="0" max="100" value="100" step="1" aria-label="Volume" />
-          <label class="loop" title="Play again from the start when it ends"><input type="checkbox" id="loop" /> Loop</label>
+        <div id="video-bar" class="player" hidden>
+          <input id="seek" class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" />
+          <div class="player-row">
+            <button type="button" data-action="video-back" class="pbtn" title="Back 10 seconds (←)" aria-label="Back 10 seconds">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5a7 7 0 1 1-6.9 8.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M12 2 8 5l4 3z" fill="currentColor" />
+                <text x="12.2" y="15.6" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor">10</text>
+              </svg>
+            </button>
+            <button type="button" data-action="video-toggle" class="pbtn play" id="play-btn" title="Play / pause (Space)" aria-label="Play">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="when-paused" d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+                <path class="when-playing" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />
+              </svg>
+            </button>
+            <button type="button" data-action="video-forward" class="pbtn" title="Forward 10 seconds (→)" aria-label="Forward 10 seconds">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5a7 7 0 1 0 6.9 8.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="m12 2 4 3-4 3z" fill="currentColor" />
+                <text x="11.8" y="15.6" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor">10</text>
+              </svg>
+            </button>
+            <span class="ptime"><span id="video-time">0:00</span><span class="sep">/</span><span id="video-duration">0:00</span></span>
+            <span class="pspacer"></span>
+            <button type="button" data-action="video-loop" class="pbtn" id="loop-btn" title="Loop: play again from the start when it ends" aria-label="Loop" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 11V9a3 3 0 0 1 3-3h11M20 13v2a3 3 0 0 1-3 3H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="m16 3 3 3-3 3M8 21l-3-3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" data-action="video-mute" class="pbtn" id="mute-btn" title="Mute (M)" aria-label="Mute">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor" />
+                <path class="when-sound" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path class="when-muted" d="m16 10 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </button>
+            <input id="volume" class="volume" type="range" min="0" max="100" value="100" step="1" aria-label="Volume" />
+          </div>
         </div>
         <p id="sound-blocked" class="note warn" hidden>
           The browser won't play sound in the video wall window until it has been clicked. Click it once.
@@ -98,7 +124,7 @@
         <p id="crop-info" class="muted small" hidden></p>
 
         <p class="muted small keys">
-          Keys work here and in the video wall window: <kbd>←</kbd> <kbd>→</kbd> or a clicker to change page, <kbd>Space</kbd>
+          Keys work here and in the video wall window: <kbd>←</kbd> <kbd>→</kbd> or a clicker to change slide, <kbd>Space</kbd>
           play/pause, <kbd>B</kbd> black screen, <kbd>L</kbd> layout, <kbd>T</kbd> test pattern.
         </p>
       </section>
@@ -129,13 +155,11 @@
             <button type="button" data-action="share">Share a window…</button>
           </div>
           <p class="muted small">
-            Or drag files onto this page. Open as many as you like: click one to show it, or drag to reorder. After the
-            last slide, Next (→, Page Down or the clicker) moves on to the next item.
+            Or drag files onto this page. Click an item to show it.
           </p>
           <p class="muted small formats">
             <b>Supported:</b> PowerPoint (.pptx, with speaker notes), PDF, images (JPG, PNG, GIF, WebP, SVG) and
-            video (MP4, WebM, MOV). Keynote and Google Slides: export to PDF. Files stay on this laptop; nothing is
-            uploaded.
+            video (MP4, WebM, MOV). Keynote and Google Slides: export to PDF. Files do not leave this device.
           </p>
         </div>
 
@@ -172,6 +196,8 @@
         </div>
       </section>
     </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
 
     <div id="drop" hidden><p>Drop to open</p></div>
     <div id="toast" role="status" hidden></div>
