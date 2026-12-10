@@ -1227,3 +1227,9 @@ function toast(msg: string): void {
 refresh();
 void refreshScreens(false);
 if (!windowManagementSupported()) renderScreens();
+
+// Browsers without the Window Management API (Safari, Firefox) can't place the
+// video wall window on the wall. Say so once, and recommend Chrome or Edge.
+const browserHint = $<HTMLDialogElement>('#browser-hint');
+if (!windowManagementSupported() && readPref('browserHintSeen') !== '1') browserHint.showModal();
+browserHint.addEventListener('close', () => savePref('browserHintSeen', '1'));
