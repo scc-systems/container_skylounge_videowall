@@ -1,0 +1,85 @@
+/* The wall window. Everything here is seen through the wall's 1.5x stretch,
+   so the notices are squashed by 2/3 like the stage. */
+
+html {
+  /* Never let the browser enlarge paragraphs on its own ("text autosizing"). */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #eee;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+#surface-host {
+  position: fixed;
+  inset: 0;
+}
+
+body.idle,
+body.idle * {
+  cursor: none !important;
+}
+
+.notices {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 150vw; /* 1 / squash */
+  height: 100vh;
+  transform: scaleX(0.6667);
+  transform-origin: 0 0;
+  pointer-events: none;
+  z-index: 10;
+  font-size: 2.6vh;
+}
+
+.notice.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #000;
+}
+.notice.center p {
+  margin: 0.25em 0;
+}
+.notice .kicker {
+  font-size: 4vh;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6fb4ff;
+}
+.notice .big {
+  font-size: 10vh;
+  font-weight: 300;
+}
+.notice .detail {
+  font-size: 4vh;
+  color: #999;
+}
+
+.notice.banner {
+  position: absolute;
+  left: 50%;
+  top: 4vh;
+  transform: translateX(-50%);
+  max-width: 80%;
+  padding: 1.6vh 3vh;
+  border-radius: 1vh;
+  background: rgb(20 40 70 / 0.92);
+  border: 2px solid #4aa3ff;
+  text-align: center;
+  line-height: 1.4;
+}
+.notice.banner.bad {
+  background: rgb(60 12 12 / 0.95);
+  border-color: #ff6464;
+}

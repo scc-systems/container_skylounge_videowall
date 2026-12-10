@@ -1,5 +1,6 @@
-// Finding the wall display and going full screen on it.
-// Chromium has the Window Management API; other browsers get plain fullscreen.
+// Finding the wall display, so the wall window can open on it.
+// Chromium has the Window Management API; other browsers can't place windows
+// on another screen, so people drag the wall window there themselves.
 
 import { isSignalMultiple, isSixteenNine } from './geometry';
 
@@ -7,6 +8,8 @@ import { isSignalMultiple, isSixteenNine } from './geometry';
 export interface ScreenDetailed extends Screen {
   readonly left: number;
   readonly top: number;
+  readonly availLeft: number;
+  readonly availTop: number;
   readonly isPrimary: boolean;
   readonly isInternal: boolean;
   readonly devicePixelRatio: number;
@@ -19,9 +22,6 @@ interface ScreenDetails extends EventTarget {
 declare global {
   interface Window {
     getScreenDetails?: () => Promise<ScreenDetails>;
-  }
-  interface FullscreenOptions {
-    screen?: ScreenDetailed;
   }
 }
 
@@ -121,20 +121,14 @@ export function guessWall(screens: ScreenInfo[]): ScreenInfo | undefined {
   return [...screens].sort((a, b) => score(b) - score(a))[0];
 }
 
-/** Must be called from a user gesture. */
-export async function enterFullscreen(target?: ScreenDetailed): Promise<void> {
-  const el = document.documentElement;
-  if (target) {
-    try {
-      await el.requestFullscreen({ screen: target, navigationUI: 'hide' });
-      return;
-    } catch {
-      // fall through to plain fullscreen
-    }
-  }
-  await el.requestFullscreen({ navigationUI: 'hide' });
-}
-
-export async function exitFullscreen(): Promise<void> {
-  if (document.fullscreenElement) await document.exitFullscreen();
+/**
+ * window.open() features that put a popup over the whole of a screen.
+ * "fullscreen" asks Chromium for a fullscreen popup where supported (needs the
+ * window-management permission); other browsers ignore it.
+ */
+export function wallWindowFeatures(target: ScreenDetailed | undefined, fullscreen: boolean): string {
+  if (!target) return 'popup,width=1280,height=720';
+  const left = target.availLeft ?? target.left;
+  const top = target.availTop ?? target.top;
+  return `popup,${fullscreen ? 'fullscreen,' : ''}left=${left},top=${top},width=${target.availWidth},height=${target.availHeight}`;
 }

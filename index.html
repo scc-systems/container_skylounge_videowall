@@ -5,121 +5,178 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Video wall</title>
+    <title>InfoLab21 SkyLounge Video Wall</title>
   </head>
   <body>
-    <div id="app">
-      <header class="topbar">
-        <h1>Video wall <span id="version" class="muted small"></span></h1>
-        <nav>
-          <a href="help.html" target="_blank" rel="noopener">Help and PowerPoint template</a>
-        </nav>
-      </header>
+    <header class="topbar">
+      <div class="brand">
+        <span class="kicker">InfoLab21</span>
+        <h1>SkyLounge Video Wall <span id="version" class="muted"></span></h1>
+      </div>
+      <nav>
+        <a href="help.html" target="_blank" rel="noopener">Help and PowerPoint template</a>
+      </nav>
+    </header>
 
-      <main class="layout">
-        <section class="preview-col">
-          <div class="preview-label">
-            <span>Wall preview</span>
-            <span id="source-name" class="muted">Nothing loaded</span>
-          </div>
-          <div id="preview">
-            <div id="surface">
-              <div id="stage" class="virtual">
-                <div id="content"></div>
-                <div id="side" hidden>
-                  <div id="clock">
-                    <div class="time"></div>
-                    <div class="date"></div>
-                  </div>
-                  <div id="next-label">Next</div>
-                </div>
-              </div>
-              <div id="real"></div>
-              <div id="top" class="virtual">
-                <div id="bezels" aria-hidden="true"></div>
-                <div id="empty">
-                  <p class="big">Video wall</p>
-                  <p>Open a PDF, drop an image or video, or share a window.</p>
-                </div>
-                <div id="pattern" hidden></div>
-                <div id="blackout" hidden></div>
-                <div id="wall-warn" hidden>
-                  <p></p>
-                  <button type="button" data-action="dismiss-warn">Dismiss</button>
-                </div>
-                <div id="hint" class="fade">Press <kbd>H</kbd> to show the menu</div>
-                <div id="hud" hidden>
-                  <span id="hud-status"></span>
-                  <button type="button" data-action="prev" title="Previous (←)">◀</button>
-                  <button type="button" data-action="next" title="Next (→)">▶</button>
-                  <button type="button" data-action="layout" title="Layout (L)">Layout</button>
-                  <button type="button" data-action="side" title="Right column (C)">Right column</button>
-                  <button type="button" data-action="pattern" title="Test pattern (T)">Test pattern</button>
-                  <button type="button" data-action="blackout" title="Black screen (B)">Black</button>
-                  <button type="button" data-action="exit" title="Leave full screen (Esc)">Exit</button>
-                </div>
-              </div>
+    <main class="layout">
+      <section class="left">
+        <div class="preview-label">
+          <span id="wall-pill" class="pill">Video wall: Off</span>
+          <span id="source-name" class="muted">Nothing open</span>
+        </div>
+        <div id="preview"></div>
+
+        <!-- Pages / images -->
+        <div id="pager" class="transport" hidden>
+          <button type="button" data-action="prev" title="Previous (←, Page Up)">◀ Previous</button>
+          <span id="pager-status" class="status"></span>
+          <button type="button" data-action="next" title="Next (→, Page Down)">Next ▶</button>
+        </div>
+        <div id="filmstrip" hidden></div>
+        <div id="deck-info" hidden></div>
+
+        <!-- Speaker notes: from the .pptx the PDF came from. Never shown on the video wall. -->
+        <section id="notes-card" class="card notes-card" hidden>
+          <div class="card-head">
+            <h2>Speaker notes <span id="notes-page" class="muted"></span></h2>
+            <div class="notes-tools">
+              <button type="button" class="small" data-action="notes-smaller" title="Smaller text" aria-label="Smaller text">A−</button>
+              <button type="button" class="small" data-action="notes-bigger" title="Bigger text" aria-label="Bigger text">A+</button>
             </div>
           </div>
-          <div class="pager">
-            <button type="button" data-action="prev" title="Previous (←)">◀ Prev</button>
-            <span id="status" class="muted"></span>
-            <button type="button" data-action="next" title="Next (→)">Next ▶</button>
-          </div>
-          <p class="muted small">
-            The preview shows the wall the right shape. Thin lines mark the panel bezels. Keys:
-            <kbd>←</kbd> <kbd>→</kbd> or a clicker to change page, <kbd>Space</kbd> play/pause video,
-            <kbd>B</kbd> black screen, <kbd>L</kbd> layout, <kbd>T</kbd> test pattern, <kbd>F</kbd> show on wall.
+          <p id="notes-warning" class="note warn" hidden></p>
+          <div id="notes-text"></div>
+          <p id="notes-empty" class="muted" hidden>
+            To see your speaker notes here, add the PowerPoint file (.pptx) this PDF was exported from.
+            <button type="button" class="link" data-action="add-notes">Add PowerPoint file…</button>
+          </p>
+          <p id="notes-source" class="muted small" hidden>
+            <span></span> · <button type="button" class="link" data-action="remove-notes">Remove</button>
           </p>
         </section>
 
-        <section class="controls">
-          <div class="card">
-            <h2>1. Choose what to show</h2>
-            <div class="buttons">
-              <button type="button" data-action="open">Open PDF, image or video…</button>
-              <button type="button" data-action="share">Share a window…</button>
-              <button type="button" data-action="pattern">Test pattern</button>
-              <button type="button" data-action="clear" class="quiet">Clear</button>
-            </div>
-            <p class="muted small">
-              You can also drag a file onto this page. Files stay on your laptop: nothing is uploaded.
-              For PowerPoint, export to PDF, or run the slideshow in a window and share it.
-            </p>
-          </div>
+        <!-- Video -->
+        <div id="video-bar" class="transport video" hidden>
+          <button type="button" data-action="video-back" class="icon" title="Back 10 seconds (←)" aria-label="Back 10 seconds">
+            <svg viewBox="0 0 24 24"><path d="M11 6 3 12l8 6zM21 6l-8 6 8 6z" /></svg>
+          </button>
+          <button type="button" data-action="video-toggle" class="icon big" id="play-btn" title="Play / pause (Space)" aria-label="Play">
+            <svg viewBox="0 0 24 24"><path class="when-paused" d="M7 4v16l13-8z" /><path class="when-playing" d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
+          </button>
+          <button type="button" data-action="video-forward" class="icon" title="Forward 10 seconds (→)" aria-label="Forward 10 seconds">
+            <svg viewBox="0 0 24 24"><path d="m13 6 8 6-8 6zM3 6l8 6-8 6z" /></svg>
+          </button>
+          <span id="video-time" class="time">0:00</span>
+          <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" />
+          <span id="video-duration" class="time">0:00</span>
+          <button type="button" data-action="video-mute" class="icon" id="mute-btn" title="Mute (M)" aria-label="Mute">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h4l5-4v14l-5-4H3z" />
+              <path class="when-sound" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="when-muted" d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <input id="volume" type="range" min="0" max="100" value="100" step="1" aria-label="Volume" />
+          <label class="loop" title="Play again from the start when it ends"><input type="checkbox" id="loop" /> Loop</label>
+        </div>
+        <p id="sound-blocked" class="note warn" hidden>
+          The browser won't play sound in the video wall window until it has been clicked. Click it once.
+        </p>
 
-          <div class="card">
-            <h2>2. Layout</h2>
-            <fieldset class="seg" id="layout-choice">
-              <legend class="sr">Layout</legend>
-              <label><input type="radio" name="layout" value="centre" /> Centred</label>
-              <label><input type="radio" name="layout" value="left" /> Left 2 × 2 panels</label>
-            </fieldset>
-            <p class="muted small">
-              16:9 slides get black bars on both sides when centred. “Left” puts them on the left 2 × 2
-              panels, which are exactly 16:9 and have fewer bezel cuts.
-            </p>
-            <fieldset class="seg" id="side-choice">
-              <legend>Right-hand column (left layout only)</legend>
-              <label><input type="radio" name="side" value="clock" /> Clock</label>
-              <label><input type="radio" name="side" value="next" /> Next slide</label>
-              <label><input type="radio" name="side" value="none" /> Blank</label>
-            </fieldset>
+        <!-- Screen share -->
+        <div id="share-bar" class="transport share" hidden>
+          <span id="share-status" class="status"></span>
+          <span class="crop-label">Crop</span>
+          <div class="seg-buttons" role="group" aria-label="Crop the shared picture">
+            <button type="button" data-crop="auto" title="Find and remove black bars">Auto</button>
+            <button type="button" data-crop="8:3" title="Wall-shaped slides (the 8:3 template)">8:3</button>
+            <button type="button" data-crop="16:9" title="Normal 16:9 slides">16:9</button>
+            <button type="button" data-crop="none" title="Show the whole shared picture">None</button>
           </div>
+          <button type="button" data-action="stop-share">Stop sharing</button>
+        </div>
+        <p id="crop-info" class="muted small" hidden></p>
 
-          <div class="card">
-            <h2>3. Show on the wall</h2>
-            <div id="screens"></div>
-            <button type="button" data-action="wall" class="primary">Show on wall</button>
-            <p class="muted small">Press <kbd>Esc</kbd> on the wall to come back here.</p>
+        <p class="muted small keys">
+          Keys work here and in the video wall window: <kbd>←</kbd> <kbd>→</kbd> or a clicker to change page, <kbd>Space</kbd>
+          play/pause, <kbd>B</kbd> black screen, <kbd>L</kbd> layout, <kbd>T</kbd> test pattern.
+        </p>
+      </section>
+
+      <section class="controls">
+        <div class="card" id="wall-card">
+          <div class="card-head">
+            <h2>Video wall</h2>
+            <button type="button" data-action="close-wall" class="link" id="close-wall" hidden>Close video wall</button>
           </div>
-        </section>
-      </main>
-    </div>
+          <div id="screens"></div>
+          <div id="wall-status"></div>
+          <div class="buttons">
+            <button type="button" data-action="open-wall" class="primary" id="open-wall">Open video wall</button>
+            <button type="button" data-action="fullscreen-wall" class="primary" id="fs-wall" hidden>Go full screen</button>
+          </div>
+        </div>
 
-    <div id="drop" hidden><p>Drop to show on the wall</p></div>
+        <div class="card" id="queue-card">
+          <div class="card-head">
+            <h2>Queue</h2>
+            <button type="button" class="link" data-action="clear" id="clear-queue" hidden>Clear all</button>
+          </div>
+          <ol id="queue" aria-label="Queue"></ol>
+          <p id="queue-empty" class="muted small">Nothing in the queue yet.</p>
+          <div class="buttons">
+            <button type="button" data-action="open">Open file…</button>
+            <button type="button" data-action="share">Share a window…</button>
+          </div>
+          <p class="muted small">
+            Or drag files onto this page. Open as many as you like: click one to show it, or drag to reorder. After the
+            last slide, Next (→, Page Down or the clicker) moves on to the next item.
+          </p>
+          <p class="muted small formats">
+            <b>Supported:</b> PowerPoint (.pptx, with speaker notes), PDF, images (JPG, PNG, GIF, WebP, SVG) and
+            video (MP4, WebM, MOV). Keynote and Google Slides: export to PDF. Files stay on this laptop; nothing is
+            uploaded.
+          </p>
+        </div>
+
+        <div class="card" id="next-card" hidden>
+          <h2>Up next</h2>
+          <div id="next-thumb"></div>
+          <div class="timer">
+            <span>Live for <b id="elapsed">0:00</b></span>
+            <button type="button" data-action="reset-timer" class="quiet small">Reset</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Layout</h2>
+          <fieldset class="seg">
+            <legend class="sr">Layout</legend>
+            <label><input type="radio" name="layout" value="centre" /> Centred</label>
+            <label><input type="radio" name="layout" value="left" /> Left 2 × 2 screens</label>
+          </fieldset>
+          <fieldset class="seg" id="side-choice">
+            <legend>Right-hand column (left layout only)</legend>
+            <label><input type="radio" name="side" value="clock" /> Clock</label>
+            <label><input type="radio" name="side" value="next" /> Next slide</label>
+            <label><input type="radio" name="side" value="none" /> Blank</label>
+          </fieldset>
+          <p class="muted small">
+            16:9 slides get black bars at the sides when centred. “Left” puts them on the left 2 × 2 screens,
+            which are exactly 16:9 and have fewer bezel cuts.
+          </p>
+          <div class="buttons">
+            <button type="button" data-action="pattern" id="pattern-btn" aria-pressed="false">Test pattern</button>
+            <button type="button" data-action="blackout" id="blackout-btn" aria-pressed="false">Black screen</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="drop" hidden><p>Drop to open</p></div>
     <div id="toast" role="status" hidden></div>
-    <input id="file" type="file" accept=".pdf,application/pdf,image/*,video/*" multiple hidden />
+    <input id="file" type="file" accept=".pdf,.pptx,application/pdf,image/*,video/*" multiple hidden />
+    <input id="pptx-file" type="file" accept=".pptx" hidden />
 
     <dialog id="share-hint">
       <form method="dialog">

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>PPTX renderer lab</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 16px;
+        background: #111316;
+        color: #e8eaed;
+        font-family: system-ui, sans-serif;
+      }
+      h1 {
+        font-size: 1.1rem;
+        margin: 0 0 4px;
+      }
+      p {
+        margin: 0 0 12px;
+        color: #9aa0a8;
+        font-size: 0.9rem;
+      }
+      .bar {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: #262a31;
+        border: 1px solid #2c3038;
+        border-radius: 6px;
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+      .panes {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .pane h2 {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #9aa0a8;
+        margin: 0 0 6px;
+      }
+      .frame {
+        position: relative;
+        background: #000;
+        border: 1px solid #2c3038;
+        overflow: hidden;
+      }
+      .frame canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #hidden {
+        position: absolute;
+        left: -99999px;
+        top: 0;
+        width: 1000px;
+      }
+      #drop {
+        border: 2px dashed #2c3038;
+        border-radius: 8px;
+        padding: 10px;
+        text-align: center;
+        color: #9aa0a8;
+      }
+      #log {
+        font: 0.8rem ui-monospace, monospace;
+        color: #ffb547;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>PPTX renderer lab</h1>
+    <p>
+      Drop a .pptx and the PDF exported from it. Top: <b>@aiden0z/pptx-renderer</b> drawing the .pptx in the browser.
+      Bottom: the PDF, drawn by pdf.js as the wall does today. Dev server only; not part of the site.
+    </p>
+    <div id="drop">Drop a .pptx (and its PDF) here</div>
+    <div class="bar">
+      <button id="prev">◀</button>
+      <span id="status">No file</span>
+      <button id="next">▶</button>
+      <span id="timing"></span>
+      <label><input type="checkbox" id="fonts" checked /> Office lookalike fonts</label>
+    </div>
+    <div class="panes">
+      <div class="pane">
+        <h2>pptx-renderer (.pptx)</h2>
+        <div class="frame" id="pptx-frame"></div>
+      </div>
+      <div class="pane">
+        <h2>PDF (pdf.js)</h2>
+        <div class="frame" id="pdf-frame"></div>
+      </div>
+    </div>
+    <div id="log"></div>
+    <div id="hidden"></div>
+    <script type="module" src="/src/lab-pptx.ts"></script>
+  </body>
+</html>

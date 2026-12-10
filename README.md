@@ -1,8 +1,8 @@
-# Video wall
+# InfoLab21 SkyLounge Video Wall
 
-A static web page for a 3 × 2 video wall (six 16:9 panels, 8:3 overall) whose controller stretches one 1920 × 1080 input across the whole wall. That makes everything 1.5× too wide. The page squashes content horizontally by 2/3, and the wall's stretch restores the correct shape.
+A static web page for the InfoLab21 SkyLounge video wall: 3 × 2 panels of 16:9 (8:3 overall), driven by a controller that stretches one 1920 × 1080 input across the whole wall. That makes everything 1.5× too wide. The page squashes content horizontally by 2/3, and the wall's stretch restores the correct shape.
 
-People bring their own laptops, open the page, and pick a PDF, an image or video, or a shared window. Then they click **Show on wall**. Nothing is uploaded. There is no server.
+People bring their own laptops and open the page. The laptop page is the controller. **Open on the wall** opens a second window (`wall.html`) on the wall display and makes it full screen. Users pick a PDF, an image or video, or a shared window, and control it from the laptop. Nothing is uploaded. There is no server.
 
 ## Develop
 
@@ -15,19 +15,29 @@ npm run build      # typecheck + static build into dist/
 
 Deploy `dist/` to any static host. The build uses relative paths, so it also works from a sub-folder.
 
-Add `?wall` to the URL to force wall mode (squashed output) without going full screen. This is useful on a kiosk PC or for testing.
+To try the wall without a wall, click **Open on the wall** on a single screen. The wall window opens over the laptop page, squashed. Press Esc to leave full screen.
 
 ## How it works
 
-- `src/geometry.ts` has the wall maths. The virtual stage is `innerWidth / SQUASH` × `innerHeight`, with `SQUASH = (16/9) / (8/3)`. Everything is worked out from the viewport size, so OS display scaling does not matter.
-- `src/stage.ts` builds the output surface in three layers:
-  - `#stage` is the virtual 8:3 stage, CSS-squashed with `scaleX(SQUASH)`. It holds images, video, the screen share and the clock.
-  - `#real` is unsquashed. PDF canvases go here, because pdf.js already renders them squashed.
-  - `#top` is squashed. It holds the test pattern, blackout, warnings and the on-wall controls.
-- `src/pdf.ts` renders each page with pdf.js straight onto a canvas at the squashed, device-pixel size, using `transform: [sx, 0, 0, sy, 0, 0]`. This samples each page once. It also caches the next and previous pages, so a clicker feels instant.
-- `src/media.ts` handles images (several images become a slideshow), video, and `getDisplayMedia()` screen share. Screen share uses `CaptureController.setFocusBehavior('focus-captured-surface')` so the clicker goes back to PowerPoint.
-- `src/screens.ts` uses the Window Management API (`getScreenDetails()`, `requestFullscreen({ screen })`) in Chromium. Other browsers fall back to plain fullscreen. It warns when the target display is not 16:9, which usually means the laptop is mirroring instead of extending.
-- On the laptop (not full screen), the same surface is shown unsquashed as an 8:3 preview, with bezel lines.
+- **Two windows.** `index.html` is the controller on the laptop. It opens `wall.html` with `window.open()` and places it on the wall with the Window Management API. Both pages are the same origin in the same browser, so the laptop drives the wall's DOM directly. Nothing goes over the network. `src/link.ts` describes the handshake. The wall re-attaches if either page reloads.
+- **Full screen.** "Go full screen" asks Chromium to make the wall window full screen from a click on the laptop, using `postMessage(..., { delegate: 'fullscreen' })`. If the browser can't do that, the wall says "click anywhere here".
+- **`src/show.ts`** owns what is on the wall: the content, layout, test pattern and blackout. Each output (the laptop preview and the wall window) is a `Stage`, and each Stage gets its own view of the content.
+- **`src/geometry.ts`** has the wall maths. The virtual stage is `innerWidth / SQUASH` × `innerHeight`, with `SQUASH = (16/9) / (8/3)`. Everything is worked out from the viewport size, so OS display scaling does not matter.
+- **`src/stage.ts`** builds the output surface in three layers:
+  - `.stage` is the virtual 8:3 stage, CSS-squashed with `scaleX(SQUASH)`. It holds images, video, the screen share and the clock.
+  - `.real` is unsquashed. PDF canvases go here, because pdf.js already renders them squashed.
+  - `.top` is squashed. It holds the test pattern, blackout and on-screen display.
+
+  The laptop preview uses the same surface unsquashed.
+- **`src/pdf.ts`** renders each page with pdf.js straight onto a canvas at the squashed, device-pixel size, using `transform: [sx, 0, 0, sy, 0, 0]`. This samples each page once. Each window loads its own copy of the PDF (`ownerDocument`), so the fonts work in both.
+- **`src/pptx.ts`, `src/pptxContent.ts`** show a .pptx directly. [`@aiden0z/pptx-renderer`](https://github.com/aiden0z/pptx-renderer) draws each slide as HTML/SVG inside the squashed stage. The renderer creates elements and registers fonts in the document of the window that loaded it, so the wall window loads its own copy (`openDeck` in `src/wall.ts`) from the same bytes. It is a separate 1.4 MB chunk, loaded only when a .pptx is opened. Hidden slides are skipped. Animations, transitions and embedded video don't play.
+- **`src/officeFonts.ts`** bundles metric-compatible open fonts (Carlito for Calibri, Caladea for Cambria, Arimo for Arial, Tinos for Times New Roman, Cousine for Courier New), so text wraps as in PowerPoint. The real font is used if installed. Fonts a deck uses that we can't match (for example Aptos) are reported on the laptop page.
+- **`src/notes.ts`** reads speaker notes and the fonts used from a .pptx (unzipped with `fflate`, XML only, never the media). Notes are matched to slides or to a PDF's pages, skipping hidden slides like PowerPoint's PDF export does. They only show on the laptop.
+- **PDF + .pptx together:** the PDF goes on the wall (it is exactly what PowerPoint drew) and the notes come from the .pptx.
+- **`lab/pptx.html`** (dev server only) compares the renderer with a PDF export, slide by slide.
+- **`src/crop.ts`** crops a screen share to the slide, removing the black bars PowerPoint adds around an 8:3 slide on a 16:9 screen.
+- **`src/media.ts`** handles images, video and `getDisplayMedia()` screen share. For video, the wall's `<video>` plays with sound and the preview is a muted mirror. If the wall closes, the preview takes over where it was.
+- **`src/osd.ts`** draws the VLC-style on-screen display: the play/pause symbol on a see-through circle, the seek bar and the volume.
 
 ## PowerPoint template
 

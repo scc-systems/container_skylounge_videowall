@@ -15,6 +15,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         help: resolve(import.meta.dirname, 'help.html'),
+        wall: resolve(import.meta.dirname, 'wall.html'),
       },
     },
   },

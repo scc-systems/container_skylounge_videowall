@@ -1,11 +1,17 @@
-// The output surface. It holds:
-//  - #stage: the virtual 8:3 stage, CSS-squashed by scaleX(squash). Images,
+// One output surface: the 8:3 preview on the laptop, or the wall window.
+//
+// The surface has three layers:
+//  - .stage: the virtual 8:3 stage, CSS-squashed by scaleX(squash). Images,
 //    video, screen share and the clock live here.
-//  - #real: an unsquashed layer in on-screen px. PDF canvases live here because
+//  - .real: an unsquashed layer in on-screen px. PDF canvases live here because
 //    pdf.js already renders them squashed; CSS-squashing them again would
 //    resample twice and soften the text.
-//  - #top: a second squashed virtual layer above #real, for the test pattern,
-//    blackout, warnings and the wall HUD.
+//  - .top: a second squashed layer above .real, for the test pattern,
+//    blackout and on-screen display (OSD).
+//
+// A Stage may live in another window (the wall). It uses that window's
+// ResizeObserver, animation frames and devicePixelRatio, and creates elements
+// with that window's document.
 
 import {
   SQUASH,
@@ -17,26 +23,9 @@ import {
   type Rect,
   type StageGeometry,
 } from './geometry';
+import { Osd } from './osd';
 
 export type SideMode = 'clock' | 'next' | 'none';
-
-export interface Source {
-  readonly kind: 'pdf' | 'image' | 'video' | 'share';
-  readonly name: string;
-  /** True if this source can show a next-slide preview in the side column. */
-  readonly hasNextPreview: boolean;
-  mount(stage: Stage): void;
-  layout(): void;
-  unmount(): void;
-  next?(): void;
-  prev?(): void;
-  first?(): void;
-  last?(): void;
-  /** Short status for the HUD, e.g. "Page 3 / 12". */
-  status?(): string;
-  /** Handle a key. Return true if handled. */
-  onKey?(e: KeyboardEvent): boolean;
-}
 
 export function placeVirtual(el: HTMLElement, r: Rect): void {
   el.style.left = `${r.x}px`;
@@ -45,32 +34,77 @@ export function placeVirtual(el: HTMLElement, r: Rect): void {
   el.style.height = `${r.h}px`;
 }
 
+/** Build the surface markup in the given document. */
+export function buildSurface(doc: Document, isWall: boolean): HTMLElement {
+  const s = doc.createElement('div');
+  s.className = `surface ${isWall ? 'is-wall' : 'is-preview'}`;
+  s.innerHTML = `
+    <div class="stage virtual">
+      <div class="content"></div>
+      <div class="side" hidden>
+        <div class="clock"><div class="time"></div><div class="date"></div></div>
+        <div class="next-label" hidden>Next</div>
+      </div>
+    </div>
+    <div class="real"></div>
+    <div class="top virtual">
+      ${isWall ? '' : '<div class="bezels" aria-hidden="true"></div>'}
+      <div class="empty">
+        <p class="kicker">InfoLab21</p>
+        <p class="big">SkyLounge Video Wall</p>
+        <p class="sub">${isWall ? 'Choose something to show on the laptop.' : 'Open a file or share a window.'}</p>
+      </div>
+      <div class="pattern" hidden></div>
+      <div class="blackout" hidden>${isWall ? '' : '<span>The wall is black. Press B to bring it back.</span>'}</div>
+      <div class="osd"></div>
+    </div>`;
+  return s;
+}
+
 export class Stage {
+  readonly win: Window;
+  readonly doc: Document;
+  readonly isWall: boolean;
   readonly surface: HTMLElement;
   readonly stageEl: HTMLElement;
   readonly topEl: HTMLElement;
   readonly realEl: HTMLElement;
   readonly contentEl: HTMLElement;
   readonly sideEl: HTMLElement;
+  readonly osd: Osd;
 
   layout: Layout = 'centre';
   side: SideMode = 'clock';
-  wallMode = false;
-  source: Source | null = null;
 
   private listeners: Array<() => void> = [];
   private geo: StageGeometry = stageGeometry(1, 1, 1);
   private frame = 0;
+  private ro: ResizeObserver;
+  private onResize = () => this.schedule();
 
-  constructor(surface: HTMLElement) {
+  constructor(surface: HTMLElement, isWall: boolean) {
     this.surface = surface;
-    this.stageEl = surface.querySelector('#stage')!;
-    this.topEl = surface.querySelector('#top')!;
-    this.realEl = surface.querySelector('#real')!;
-    this.contentEl = this.stageEl.querySelector('#content')!;
-    this.sideEl = this.stageEl.querySelector('#side')!;
-    new ResizeObserver(() => this.schedule()).observe(surface);
-    window.addEventListener('resize', () => this.schedule());
+    this.isWall = isWall;
+    this.doc = surface.ownerDocument;
+    this.win = this.doc.defaultView!;
+    const q = (sel: string) => surface.querySelector<HTMLElement>(sel)!;
+    this.stageEl = q('.stage');
+    this.topEl = q('.top');
+    this.realEl = q('.real');
+    this.contentEl = q('.content');
+    this.sideEl = q('.side');
+    this.osd = new Osd(q('.osd'));
+    this.ro = new (this.win as Window & typeof globalThis).ResizeObserver(this.onResize);
+    this.ro.observe(surface);
+    this.win.addEventListener('resize', this.onResize);
+  }
+
+  get dpr(): number {
+    return this.win.devicePixelRatio || 1;
+  }
+
+  q<T extends HTMLElement = HTMLElement>(sel: string): T {
+    return this.surface.querySelector<T>(sel)!;
   }
 
   onLayout(fn: () => void): void {
@@ -95,33 +129,9 @@ export class Stage {
     return toReal(r, this.geo.squash);
   }
 
-  setWallMode(on: boolean): void {
-    this.wallMode = on;
-    this.relayout();
-  }
-
-  setLayout(layout: Layout): void {
-    this.layout = layout;
-    this.relayout();
-  }
-
-  setSide(side: SideMode): void {
-    this.side = side;
-    this.relayout();
-  }
-
-  setSource(src: Source | null): void {
-    this.source?.unmount();
-    this.contentEl.replaceChildren();
-    this.realEl.replaceChildren();
-    this.source = src;
-    src?.mount(this);
-    this.relayout();
-  }
-
   schedule(): void {
     if (this.frame) return;
-    this.frame = requestAnimationFrame(() => {
+    this.frame = this.win.requestAnimationFrame(() => {
       this.frame = 0;
       this.relayout();
     });
@@ -131,20 +141,29 @@ export class Stage {
     const realW = this.surface.clientWidth;
     const realH = this.surface.clientHeight;
     if (!realW || !realH) return;
-    this.geo = stageGeometry(realW, realH, this.wallMode ? SQUASH : 1);
+    this.geo = stageGeometry(realW, realH, this.isWall ? SQUASH : 1);
     const g = this.geo;
     for (const el of [this.stageEl, this.topEl]) {
       el.style.width = `${g.virtW}px`;
       el.style.height = `${g.virtH}px`;
       el.style.transform = `scaleX(${g.squash})`;
     }
-    // Text sizes in the HUD and clock scale with the stage height.
+    // Text and OSD sizes scale with the stage height.
     this.surface.style.setProperty('--u', `${g.virtH / 100}px`);
-    placeVirtual(this.contentEl, this.contentRect());
+    const content = this.contentRect();
+    placeVirtual(this.contentEl, content);
+    placeVirtual(this.osd.root, content);
     const side = this.sideRect();
     this.sideEl.hidden = !side;
     if (side) placeVirtual(this.sideEl, side);
-    this.source?.layout();
     for (const fn of this.listeners) fn();
+  }
+
+  destroy(): void {
+    this.ro.disconnect();
+    this.win.removeEventListener('resize', this.onResize);
+    if (this.frame) this.win.cancelAnimationFrame(this.frame);
+    this.listeners = [];
+    this.surface.remove();
   }
 }
