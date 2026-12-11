@@ -42,6 +42,7 @@ const FOOTER = `
         <span>Maintained by <strong>SCC-SYSTEMS</strong> · School of Computing &amp; Communications, Lancaster University</span>
         <span class="footer-right">
           <span>Version <code id="version"></code>, commit <code id="commit"></code></span>
+          <a href="https://github.com/scc-systems/container_skylounge_videowall" target="_blank" rel="noopener">Source code</a>
           <span class="theme-switch" role="group" aria-label="Theme">
             <span>Theme</span>
             <button type="button" class="small" data-theme-choice="auto">Auto</button>

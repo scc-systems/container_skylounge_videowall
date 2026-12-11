@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SkyLounge Video Wall label</title>
+<style>
+@font-face { font-family: Lexia; font-weight: 700; src: url('fonts/lexia-700-normal.woff2'); }
+@font-face { font-family: Effra; font-weight: 400; src: url('fonts/effra-400-normal.woff2'); }
+@font-face { font-family: Effra; font-weight: 700; src: url('fonts/effra-700-normal.woff2'); }
+
+@page { size: 50mm 25mm; margin: 0; }
+* { box-sizing: border-box; }
+html { background: #8a8b8b; }
+body {
+  margin: 0 auto;
+  width: 50mm; height: 25mm;
+  background: #B5121B;
+  color: #fff;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  overflow: hidden;
+  padding: 2.8mm 3mm 0;
+  display: flex; flex-direction: column;
+}
+@media screen { body { margin: 10mm auto; box-shadow: 0 1mm 4mm rgb(0 0 0 / .35); zoom: 4; } }
+
+h1 { margin: 0.33mm 0 0; font: 700 11.3pt/1.1 Lexia, Georgia, serif; white-space: nowrap; }
+
+.intro { text-align: center; margin: 3.55mm 0 0; font: 700 6.6pt/1.2 Effra, sans-serif; letter-spacing: 0.01em; }
+
+.address {
+  margin-top: 2.1mm;
+  height: 6.2mm;
+  background: #fff; color: #1E1F1F;
+  border-radius: 3.1mm;
+  display: flex; align-items: center; justify-content: center;
+  font: 700 6.7pt/1 Effra, sans-serif;
+  letter-spacing: 0.005em;
+  padding: 0 1.6mm;
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+  <h1>SkyLounge Video Wall</h1>
+  <p class="intro">Before you plug in your laptop, open:</p>
+  <div class="address">skylounge-videowall.scc.lancs.ac.uk</div>
+</body>
+</html>

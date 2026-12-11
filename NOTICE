@@ -1,0 +1,39 @@
+SkyLounge Video Wall
+Copyright (C) 2026 Lancaster University
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU Affero General Public License as published by the
+Free Software Foundation, either version 3 of the License, or (at your option)
+any later version. See LICENSE.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+details.
+
+Not covered by this licence
+---------------------------
+
+The following files are not released under the AGPL. All rights are reserved
+by Lancaster University. You may not reuse them without its permission.
+
+- the Lancaster University and School of Computing and Communications logos
+  in public/logos/
+- the same logos on the printed notice and label in print/
+- lu_branding.md, which is taken from the Lancaster University brand
+  guidelines
+
+Third-party software
+--------------------
+
+The built site includes these packages. Each keeps its own licence, which you
+can find in the package.
+
+- pdf.js, pptx-renderer, ECharts: Apache-2.0
+- JSZip: MIT, one of its two licences
+- mtx-decompressor: MPL-2.0
+- fflate, pako, zrender and small helper packages: MIT, Zlib, BSD-3-Clause,
+  ISC or 0BSD
+- Roboto Slab: Apache-2.0
+- Carlito, Caladea, Arimo, Tinos, Cousine, Atkinson Hyperlegible Next:
+  SIL Open Font License 1.1

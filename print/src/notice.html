@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SkyLounge Video Wall notice</title>
+<style>
+@font-face { font-family: Lexia; font-weight: 700; src: url('fonts/lexia-700-normal.woff2'); }
+@font-face { font-family: Effra; font-weight: 400; src: url('fonts/effra-400-normal.woff2'); }
+@font-face { font-family: Effra; font-weight: 700; src: url('fonts/effra-700-normal.woff2'); }
+
+@page { size: 150mm 150mm; margin: 0; }
+:root {
+  --red: #B5121B;
+  --black: #1E1F1F;
+  --grey: #555656;
+}
+* { box-sizing: border-box; }
+html { background: #8a8b8b; }
+body {
+  margin: 0 auto;
+  width: 150mm; height: 150mm;
+  background: #fff;
+  font-family: Effra, sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  position: relative;
+  overflow: hidden;
+}
+@media screen { body { margin: 10mm auto; box-shadow: 0 2mm 8mm rgb(0 0 0 / .35); } }
+
+/* Red panel with the big rounded bottom-right corner, as on the first-aid poster.
+   Content flows top to bottom with a steady rhythm instead of fixed positions. */
+.panel {
+  position: absolute; left: 0; top: 0;
+  width: 150mm; height: 123mm;
+  background: var(--red);
+  border-bottom-right-radius: 18mm;
+  color: #fff;
+  padding: 9.4mm 12mm 10mm;
+  display: flex; flex-direction: column;
+}
+
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8mm;
+}
+/* A small picture of the wall: six screens, 3 across and 2 down, in its 8:3 shape. */
+.wall-glyph {
+  flex: none;
+  width: 37mm; height: 13.875mm;
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr);
+  gap: 0.9mm;
+}
+.wall-glyph i { display: block; background: #fff; border-radius: 0.4mm; }
+h1 {
+  margin: 0;
+  font: 700 29pt/1.2 Lexia, Georgia, serif;
+  letter-spacing: 0.005em;
+}
+
+.intro {
+  margin: 7mm 0 0;
+  font: 700 12.5pt/1.3 Effra, sans-serif;
+  letter-spacing: 0.005em;
+}
+
+/* The address, drawn like a browser's address bar. */
+.address {
+  margin-top: 5.8mm;
+  height: 12.5mm;
+  background: #fff;
+  color: var(--black);
+  border-radius: 6.25mm;
+  display: flex; align-items: center; gap: 3mm;
+  padding: 0 5.5mm;
+  font: 700 16.5pt/1 Effra, sans-serif;
+  letter-spacing: 0.002em;
+  white-space: nowrap;
+}
+.address svg { width: 4.2mm; height: 4.2mm; flex: none; }
+
+.why {
+  margin: 5.4mm 0 0;
+  font: 400 10.5pt/1.4 Effra, sans-serif;
+  letter-spacing: 0.005em;
+}
+
+.steps {
+  margin: 5.9mm 0 0; padding: 4.5mm 0 0; list-style: none;
+  border-top: 0.3mm solid rgb(255 255 255 / 0.85);
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm;
+}
+.steps li { display: block; }
+.steps .n { display: block; font: 700 16pt/1 Lexia, Georgia, serif; margin-bottom: 1.5mm; }
+.steps b { display: block; font: 700 9.8pt/1.3 Effra, sans-serif; letter-spacing: 0.008em; }
+.steps .d { display: block; margin-top: 1.6mm; font: 400 8.8pt/1.45 Effra, sans-serif; letter-spacing: 0.01em; }
+
+/* White band with the logo, centred. */
+.logo { position: absolute; left: 0; right: 0; bottom: 7mm; margin: 0 auto; height: 13mm; display: block; }
+</style>
+</head>
+<body>
+  <div class="panel">
+    <div class="top">
+      <h1>SkyLounge<br>Video Wall</h1>
+      <div class="wall-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <p class="intro">Before you plug in your laptop, open this page:</p>
+
+    <div class="address">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="#555656"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#555656" stroke-width="2.2"/></svg>
+      skylounge-videowall.scc.lancs.ac.uk
+    </div>
+
+    <p class="why">It reshapes your content to fit the wall’s extra-wide screen.</p>
+
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>Plug in the<br>HDMI cable</b><span class="d">Some laptops need an adapter.</span></div></li>
+      <li><span class="n">2</span><div><b>Choose Extend,<br>not Mirror</b><span class="d">Windows: press Win&nbsp;+&nbsp;P.<br>Mac: Settings&nbsp;›&nbsp;Displays.</span></div></li>
+      <li><span class="n">3</span><div><b>Click Open<br>video wall</b><span class="d">Then open your content on the page.</span></div></li>
+    </ol>
+  </div>
+
+  <img class="logo" src="../../public/logos/scc-lancaster.svg" alt="School of Computing &amp; Communications, Lancaster University">
+</body>
+</html>
