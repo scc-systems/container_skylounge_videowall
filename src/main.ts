@@ -924,7 +924,7 @@ function renderDeckInfo(c: Content | null): void {
   info.append(
     'Note: these slides are drawn by ',
     lib,
-    ', not Microsoft PowerPoint. Animations, transitions and embedded video don’t play. ' +
+    ', not Microsoft PowerPoint. Animations and slide transitions don’t play, and videos inside slides won’t play: open the video file instead. ' +
       'If text or layout looks wrong, export a PDF from PowerPoint and open the PDF and the .pptx together: ' +
       'the PDF is shown and the .pptx gives your speaker notes.',
   );

@@ -134,18 +134,35 @@ def main() -> None:
         18,
         color=RGBColor(0xDD, 0xDD, 0xDD),
     )
-    text(
-        s,
-        Cm(1),
-        ROW + Cm(1.3),
-        COL * 2 - Cm(2),
-        Cm(5.5),
-        "Export: File → Export → PDF, then open the PDF in the video wall page.\n"
-        "Images: up to 2880 × 1080 px for a full-wall picture is plenty; the wall signal is only 1920 × 1080.\n"
-        "Delete this slide before you present.",
-        18,
-        color=RGBColor(0xDD, 0xDD, 0xDD),
-    )
+    # Lower half: one column per bottom screen, so no text crosses a bezel.
+    columns = [
+        (
+            "Showing it",
+            "Open this .pptx on the video wall page:\n"
+            "skylounge-videowall.scc.lancs.ac.uk\n"
+            "Your speaker notes show on your laptop.\n"
+            "Animations and slide transitions don't play: each slide appears complete.\n"
+            "Videos inside slides won't play. Open the video file on the page instead.",
+        ),
+        (
+            "Fonts",
+            "The page uses substitute fonts, so Calibri, Arial, Cambria and Times New Roman look right.\n"
+            "For other fonts (such as Aptos), embed them:\n"
+            "Mac: PowerPoint → Settings → Save\n"
+            "Windows: File → Options → Save\n"
+            "Then tick “Embed fonts in the file”.",
+        ),
+        (
+            "Before you present",
+            "If a slide looks wrong, export to PDF and open the PDF and the .pptx together.\n"
+            "Keep images to 2880 × 1080 px or less.\n"
+            "Delete this slide.",
+        ),
+    ]
+    for c, (heading, body) in enumerate(columns):
+        x = c * COL + Cm(1)
+        text(s, x, ROW + Cm(0.9), COL - Cm(2), Cm(0.9), heading, 15, bold=True)
+        text(s, x, ROW + Cm(1.8), COL - Cm(2), Cm(4.4), body, 13, color=RGBColor(0xDD, 0xDD, 0xDD))
     n = 1
     for r in range(2):
         for c in range(3):

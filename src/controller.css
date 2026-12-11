@@ -795,6 +795,12 @@ fieldset.seg:disabled {
 .keys {
   margin-top: 14px;
   color: var(--fg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+.keys span {
+  white-space: nowrap;
 }
 
 /* ---------- Speaker notes ---------- */
@@ -1170,4 +1176,25 @@ dialog h3 {
 .theme-switch button[aria-pressed='true'] {
   background: var(--fg);
   color: var(--footer-bg);
+}
+
+/* Help link above the cards, on the same line as the preview's label row,
+   so the first card lines up with the top of the preview. */
+.controls-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 24px; /* same as the preview label row */
+  margin-bottom: -12px; /* the column's 20px gap minus the preview label's 8px */
+  font-size: 0.9rem;
+}
+.controls-top a {
+  color: var(--link);
+  font-weight: 600;
+}
+@media (max-width: 1000px) {
+  .controls-top {
+    justify-content: flex-start;
+    margin-bottom: 0;
+  }
 }
