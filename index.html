@@ -210,10 +210,21 @@
     <input id="file" type="file" accept=".pdf,.pptx,application/pdf,image/*,video/*" multiple hidden />
     <input id="pptx-file" type="file" accept=".pptx" hidden />
 
-    <dialog id="browser-hint">
+    <dialog id="about">
       <form method="dialog">
-        <h2>Web Browser Support</h2>
-        <p>This service works best in Chromium-based browsers, such as Google Chrome, Microsoft Edge and Brave.</p>
+        <h2>About this page</h2>
+        <ul>
+          <li>
+            The video wall is 6 screens joined into one wide 8:3 picture. If you plug in a laptop and show content as
+            normal, it comes out stretched to 1.5 times its width.
+          </li>
+          <li>
+            This page squashes your content before it goes to the wall, so it looks the right shape. It also shows
+            your speaker notes and a preview on the laptop, where only you can see them.
+          </li>
+          <li>Your files stay on your laptop. Nothing is uploaded.</li>
+        </ul>
+        <p id="browser-note" hidden>This page works best in Chrome, Edge or Brave.</p>
         <div class="buttons end">
           <button value="ok" class="primary">OK</button>
         </div>

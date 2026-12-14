@@ -1228,8 +1228,10 @@ refresh();
 void refreshScreens(false);
 if (!windowManagementSupported()) renderScreens();
 
-// Browsers without the Window Management API (Safari, Firefox) can't place the
-// video wall window on the wall. Say so once, and recommend Chrome or Edge.
-const browserHint = $<HTMLDialogElement>('#browser-hint');
-if (!windowManagementSupported() && readPref('browserHintSeen') !== '1') browserHint.showModal();
-browserHint.addEventListener('close', () => savePref('browserHintSeen', '1'));
+// Say what the page is for, once. Browsers without the Window Management API
+// (Safari, Firefox) can't place the video wall window on the wall, so they
+// also get a line recommending Chrome, Edge or Brave.
+const about = $<HTMLDialogElement>('#about');
+$('#browser-note').hidden = windowManagementSupported();
+if (readPref('aboutSeen') !== '1') about.showModal();
+about.addEventListener('close', () => savePref('aboutSeen', '1'));
