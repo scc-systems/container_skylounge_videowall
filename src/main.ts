@@ -1233,5 +1233,9 @@ if (!windowManagementSupported()) renderScreens();
 // also get a line recommending Chrome, Edge or Brave.
 const about = $<HTMLDialogElement>('#about');
 $('#browser-note').hidden = windowManagementSupported();
-if (readPref('aboutSeen') !== '1') about.showModal();
+if (readPref('aboutSeen') !== '1') {
+  about.showModal();
+  // Focus the dialog, not its button, so Chrome doesn't draw a focus ring on Ok.
+  about.focus();
+}
 about.addEventListener('close', () => savePref('aboutSeen', '1'));

@@ -978,6 +978,9 @@ dialog {
   max-width: min(560px, calc(100vw - 32px));
   line-height: 1.5;
 }
+dialog:focus {
+  outline: none;
+}
 dialog::backdrop {
   background: rgb(0 0 0 / 0.4);
 }
