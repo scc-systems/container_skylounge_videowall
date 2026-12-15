@@ -20,7 +20,7 @@ RUN VERSION=${VERSION} COMMIT=${COMMIT} npm run build
 # directories to /tmp so it runs on a read-only root filesystem.
 # Base images follow a moving tag pinned by digest; Dependabot bumps the
 # digest when the tag is republished (see .github/dependabot.yaml).
-FROM nginx:stable-alpine-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900 AS runtime
+FROM nginx:stable-alpine-slim@sha256:2192246648c6f5e77d39051cc572201eca0eb006a4bad0347eeab4768415b682 AS runtime
 COPY deploy/nginx-main.conf /etc/nginx/nginx.conf
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /src/dist /usr/share/nginx/html
