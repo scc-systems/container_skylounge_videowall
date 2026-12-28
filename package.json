@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@aiden0z/pptx-renderer": "1.4.0",
-    "@fontsource/arimo": "5.3.1",
+    "@fontsource/arimo": "6.0.0",
     "@fontsource/atkinson-hyperlegible-next": "6.0.0",
     "@fontsource/caladea": "6.0.0",
     "@fontsource/carlito": "5.3.1",
